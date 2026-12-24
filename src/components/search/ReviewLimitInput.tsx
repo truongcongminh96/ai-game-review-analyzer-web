@@ -8,11 +8,12 @@ type ReviewLimitInputProps = {
 function ReviewLimitInput({value, onChange}: ReviewLimitInputProps) {
     return (
         <InputNumber
+            id="analysis-limit"
             min={5}
             max={100}
             step={5}
             size="large"
-            style={{width: '100%'}}
+            className="analysis-limit-input"
             value={value}
             onChange={(nextValue) => onChange(Number(nextValue) || 0)}
         />

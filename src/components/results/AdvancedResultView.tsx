@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import {Col, Row, Space, Typography} from 'antd';
+import {Col, Row, Space} from 'antd';
 import {getAnalysisRunEvidence} from '../../services/api';
 import type {
     AdvancedAnalyzeResult,
@@ -72,7 +72,6 @@ const readEvidenceQuery = (search: string) => {
 };
 
 function AdvancedResultView({result}: AdvancedResultViewProps) {
-    const {Text} = Typography;
     const [locationSearch, setLocationSearch] = useState(getCurrentSearch);
     const [evidenceError, setEvidenceError] = useState<string | null>(null);
     const [evidenceReloadKey, setEvidenceReloadKey] = useState(0);
@@ -198,23 +197,9 @@ function AdvancedResultView({result}: AdvancedResultViewProps) {
     return (
         <Space direction="vertical" size={16} style={{width: '100%'}}>
             <div
-                className="hud-panel hud-angled-panel"
-                style={{
-                    padding: 18,
-                    borderRadius: 20,
-                    border: '1px solid rgba(255,122,24,0.18)',
-                    background:
-                        'linear-gradient(135deg, rgba(42,23,14,0.78), rgba(13,18,29,0.92))',
-                }}
+                className="advanced-report-note"
             >
-                <Text style={{display: 'block', color: '#fed7aa', marginBottom: 8, fontWeight: 700}}>
-                    Advanced analysis profile
-                </Text>
-                <Text style={{color: '#cbd5e1'}}>
-                    Structured `v2` output is rendered directly from praise, issue, and topic signals
-                    instead of being collapsed back into the legacy result shape. Click any signal to
-                    inspect the stored review evidence behind it.
-                </Text>
+                Select a finding with stored evidence to read the reviews behind it.
             </div>
 
             <Row gutter={[16, 16]}>

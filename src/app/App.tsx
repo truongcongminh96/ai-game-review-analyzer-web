@@ -1,18 +1,16 @@
+import {ConfigProvider, theme} from 'antd';
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import EmptyBlock from '../components/common/EmptyBlock';
 import ErrorBlock from '../components/common/ErrorBlock';
 import LoadingBlock from '../components/common/LoadingBlock';
-import {env} from '../config/env';
-import AppHeader from '../components/layout/AppHeader';
+import AppHeader, {type AppPage} from '../components/layout/AppHeader';
 import AppHero from '../components/layout/AppHero';
-import BackendShowcase from '../components/layout/BackendShowcase';
-import AmbientBackdrop from '../components/motion/AmbientBackdrop';
-import CinematicIntro from '../components/motion/CinematicIntro';
-import {MotionReveal} from '../components/motion/Reveal';
+import HeroGameShowcase from '../components/layout/HeroGameShowcase';
 import SearchPanel from '../components/search/SearchPanel';
+import {env} from '../config/env';
 import {useAnalyzeReviews} from '../hooks/useAnalyzeReviews';
-import type {AnalysisMode} from '../types/analyze';
 import {useGameSearch} from '../hooks/useGameSearch';
+import type {AnalysisMode} from '../types/analyze';
 import type {GameOption} from '../types/game';
 import {DEFAULT_REVIEW_LIMIT} from '../utils/constants';
 
@@ -26,159 +24,125 @@ type AnalysisContext = {
     mode: AnalysisMode;
 };
 
-type AppPage = 'home' | 'source-review' | 'learning-journey';
+const workspaceTheme = {
+    token: {
+        colorPrimary: '#a3422f',
+        colorText: '#272520',
+        colorTextSecondary: '#655e53',
+        colorBorder: '#d7cdbd',
+        colorBgContainer: '#fffcf6',
+        borderRadius: 7,
+        fontFamily: 'var(--workspace-ui)',
+    },
+};
 
 function App() {
     const [currentPage, setCurrentPage] = useState<AppPage>('home');
     const [limit, setLimit] = useState(DEFAULT_REVIEW_LIMIT);
     const [analysisMode, setAnalysisMode] = useState<AnalysisMode>(env.defaultAnalysisMode);
     const [analysisContext, setAnalysisContext] = useState<AnalysisContext | null>(null);
-    const resultSectionRef = useRef<HTMLDivElement | null>(null);
+    const reportRef = useRef<HTMLDivElement | null>(null);
+    const scrollToReport = useRef(false);
     const {query, selectedGame, suggestions, handleQueryChange, handleSelect} = useGameSearch();
     const {result, loading, error, progress, runAnalysis} = useAnalyzeReviews();
     const dataSourceMode = env.mockMode ? 'mock' : 'live';
+    const isHome = currentPage === 'home';
 
     const handleAnalyze = async () => {
         const analyzedResult = await runAnalysis(selectedGame, limit, analysisMode);
-
         if (analyzedResult && selectedGame) {
-            setAnalysisContext({
-                game: selectedGame,
-                reviewLimit: limit,
-                mode: analysisMode,
-            });
+            scrollToReport.current = true;
+            setAnalysisContext({game: selectedGame, reviewLimit: limit, mode: analysisMode});
+        }
+    };
+
+    const handleNavigate = (page: AppPage) => {
+        if (page !== currentPage) {
+            setCurrentPage(page);
+            window.scrollTo({top: 0, behavior: 'instant'});
         }
     };
 
     useEffect(() => {
-        if (currentPage !== 'home' || loading || !result) {
-            return undefined;
+        if (!isHome || loading || !result || !scrollToReport.current) {
+            return;
         }
 
-        if (typeof window === 'undefined' || window.innerWidth >= 992) {
-            return undefined;
-        }
-
-        const timeoutId = window.setTimeout(() => {
-            resultSectionRef.current?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start',
-            });
-        }, 180);
-
-        return () => {
-            window.clearTimeout(timeoutId);
-        };
-    }, [currentPage, loading, result]);
-
-    const homeContent = (
-        <div className="app-section-stack">
-            <MotionReveal y={20} blur={12}>
-                <AppHero/>
-            </MotionReveal>
-
-            <MotionReveal delay={0.08}>
-                <SearchPanel
-                    gameQuery={query}
-                    gameOptions={suggestions}
-                    selectedGame={selectedGame}
-                    limit={limit}
-                    analysisMode={analysisMode}
-                    loading={loading}
-                    onGameChange={handleQueryChange}
-                    onGameSelect={handleSelect}
-                    onLimitChange={setLimit}
-                    onAnalysisModeChange={setAnalysisMode}
-                    onAnalyze={handleAnalyze}
-                />
-            </MotionReveal>
-
-            {error ? (
-                <MotionReveal delay={0.04} y={18} blur={8} trigger="mount">
-                    <ErrorBlock message={error}/>
-                </MotionReveal>
-            ) : null}
-
-            {loading ? (
-                <MotionReveal delay={0.04} y={18} blur={8} trigger="mount">
-                    <LoadingBlock
-                        description={progress?.message}
-                        progressPercent={progress?.progressPercent}
-                        queueDebug={progress?.queueDebug}
-                        debug={progress?.debug}
-                    />
-                </MotionReveal>
-            ) : null}
-
-            {!loading && result ? (
-                <MotionReveal
-                    delay={0.06}
-                    trigger="mount"
-                    style={{scrollMarginTop: 108}}
-                >
-                    <div ref={resultSectionRef}>
-                        <Suspense fallback={<LoadingBlock/>}>
-                            <ResultGrid
-                                result={result}
-                                dataSourceMode={dataSourceMode}
-                                analysisContext={analysisContext}
-                            />
-                        </Suspense>
-                    </div>
-                </MotionReveal>
-            ) : null}
-
-            {!loading && !result ? (
-                <MotionReveal delay={0.12} y={22} trigger="mount">
-                    <div className="home-support-grid">
-                        <div>
-                            <EmptyBlock
-                                title="Ready to analyze player feedback"
-                                description="Search for a Steam game, choose the review sample size, and generate an AI-powered insight report in seconds."
-                            />
-                        </div>
-                        <div>
-                            <BackendShowcase/>
-                        </div>
-                    </div>
-                </MotionReveal>
-            ) : null}
-        </div>
-    );
+        scrollToReport.current = false;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        reportRef.current?.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
+    }, [isHome, loading, result, analysisContext]);
 
     return (
-        <div className="app-shell">
-            <AmbientBackdrop/>
-            <CinematicIntro/>
+        <ConfigProvider theme={workspaceTheme}>
+            <div className="review-workspace">
+                <AppHeader currentPage={currentPage} onNavigate={handleNavigate} />
 
-            <AppHeader
-                dataSourceMode={dataSourceMode}
-                currentPage={currentPage}
-                onNavigate={setCurrentPage}
-            />
+                <div className="workspace-main">
+                    <header className="workspace-topbar">
+                        <span>Steam Review Analyzer</span>
+                        <span className={`workspace-source workspace-source-${dataSourceMode}`}>
+                            {env.mockMode ? 'Demo data' : 'Live API'}
+                        </span>
+                    </header>
 
-            <main
-                className="app-content"
-                style={{
-                    padding: '32px 24px 56px',
-                    maxWidth: 1280,
-                    margin: '0 auto',
-                    width: '100%',
-                }}
-            >
-                {currentPage === 'home' ? (
-                    homeContent
-                ) : currentPage === 'source-review' ? (
-                    <Suspense fallback={<LoadingBlock/>}>
-                        <SourceReviewPage/>
-                    </Suspense>
-                ) : (
-                    <Suspense fallback={<LoadingBlock/>}>
-                        <LearningJourneyPage/>
-                    </Suspense>
-                )}
-            </main>
-        </div>
+                    <main className="workspace-content">
+                        {isHome ? (
+                            <>
+                                <AppHero />
+                                <div className="workspace-grid">
+                                    <SearchPanel
+                                        gameQuery={query}
+                                        gameOptions={suggestions}
+                                        limit={limit}
+                                        analysisMode={analysisMode}
+                                        loading={loading}
+                                        onGameChange={handleQueryChange}
+                                        onGameSelect={handleSelect}
+                                        onLimitChange={setLimit}
+                                        onAnalysisModeChange={setAnalysisMode}
+                                        onAnalyze={handleAnalyze}
+                                    />
+                                    <HeroGameShowcase selectedGame={selectedGame} onSelect={handleSelect} />
+                                </div>
+                                <div className="workspace-output" ref={reportRef}>
+                                    {error ? <ErrorBlock message={error} /> : null}
+                                    {loading ? (
+                                        <LoadingBlock
+                                            description={progress?.message}
+                                            progressPercent={progress?.progressPercent}
+                                            queueDebug={progress?.queueDebug}
+                                            debug={progress?.debug}
+                                        />
+                                    ) : result ? (
+                                        <Suspense fallback={<LoadingBlock />}>
+                                            <ResultGrid
+                                                result={result}
+                                                dataSourceMode={dataSourceMode}
+                                                analysisContext={analysisContext}
+                                            />
+                                        </Suspense>
+                                    ) : !error ? (
+                                        <EmptyBlock
+                                            title="Analysis report"
+                                            description="Run an analysis to see a summary, sentiment, and the topics players talk about most."
+                                        />
+                                    ) : null}
+                                </div>
+                            </>
+                        ) : (
+                            <Suspense fallback={<LoadingBlock />}>
+                                <ConfigProvider theme={{algorithm: theme.darkAlgorithm, token: {colorPrimary: '#d68a61', colorText: '#f5eee3', colorTextSecondary: '#c3b7a8', colorBgContainer: '#282520'}}}>
+                                    <div className="workspace-document">
+                                        {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
+                                    </div>
+                                </ConfigProvider>
+                            </Suspense>
+                        )}
+                    </main>
+                </div>
+            </div>
+        </ConfigProvider>
     );
 }
 

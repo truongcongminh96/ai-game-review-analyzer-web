@@ -36,20 +36,20 @@ const KIND_THEME: Record<
     praise: {
         label: 'Praise Signal',
         border: '1px solid rgba(153,176,112,0.24)',
-        background: 'rgba(70,88,44,0.22)',
-        color: '#d9e3b4',
+        background: 'var(--workspace-green-wash)',
+        color: 'var(--workspace-green)',
     },
     issue: {
         label: 'Issue Signal',
         border: '1px solid rgba(176,104,88,0.22)',
-        background: 'rgba(78,40,35,0.24)',
-        color: '#e3b0a3',
+        background: 'var(--workspace-accent-wash)',
+        color: 'var(--workspace-accent)',
     },
     topic: {
         label: 'Topic Signal',
         border: '1px solid rgba(117,148,144,0.20)',
-        background: 'rgba(41,58,57,0.22)',
-        color: '#bdd2cc',
+        background: 'var(--workspace-green-wash)',
+        color: 'var(--workspace-green)',
     },
 };
 
@@ -76,14 +76,14 @@ const renderEvidenceMetaTags = (item: AnalyzeEvidenceItem) => {
     const recommendationTheme = item.voted_up
         ? {
               border: '1px solid rgba(153,176,112,0.24)',
-              background: 'rgba(70,88,44,0.22)',
-              color: '#d9e3b4',
+              background: 'var(--workspace-green-wash)',
+              color: 'var(--workspace-green)',
               icon: <CheckCircleOutlined />,
           }
         : {
               border: '1px solid rgba(176,104,88,0.22)',
-              background: 'rgba(78,40,35,0.24)',
-              color: '#e3b0a3',
+              background: 'var(--workspace-accent-wash)',
+              color: 'var(--workspace-accent)',
               icon: <WarningOutlined />,
           };
 
@@ -110,8 +110,8 @@ const renderEvidenceMetaTags = (item: AnalyzeEvidenceItem) => {
                     borderRadius: 999,
                     padding: '6px 12px',
                     border: '1px solid rgba(94,231,255,0.18)',
-                    background: 'rgba(94,231,255,0.10)',
-                    color: '#d6f9ff',
+                    background: 'var(--workspace-green-wash)',
+                    color: 'var(--workspace-green)',
                     fontWeight: 700,
                 }}
             >
@@ -124,8 +124,8 @@ const renderEvidenceMetaTags = (item: AnalyzeEvidenceItem) => {
                     borderRadius: 999,
                     padding: '6px 12px',
                     border: '1px solid rgba(191,151,83,0.20)',
-                    background: 'rgba(94,67,28,0.22)',
-                    color: '#e2c88e',
+                    background: 'var(--workspace-wash)',
+                    color: 'var(--workspace-amber)',
                     fontWeight: 700,
                 }}
             >
@@ -138,8 +138,8 @@ const renderEvidenceMetaTags = (item: AnalyzeEvidenceItem) => {
                     borderRadius: 999,
                     padding: '6px 12px',
                     border: '1px solid rgba(148,163,184,0.18)',
-                    background: 'rgba(15,23,42,0.32)',
-                    color: '#cbd5e1',
+                    background: 'var(--workspace-wash)',
+                    color: 'var(--workspace-muted)',
                     fontWeight: 700,
                 }}
             >
@@ -152,8 +152,8 @@ const renderEvidenceMetaTags = (item: AnalyzeEvidenceItem) => {
                     borderRadius: 999,
                     padding: '6px 12px',
                     border: '1px solid rgba(148,163,184,0.18)',
-                    background: 'rgba(15,23,42,0.32)',
-                    color: '#cbd5e1',
+                    background: 'var(--workspace-wash)',
+                    color: 'var(--workspace-muted)',
                     fontWeight: 700,
                 }}
             >
@@ -185,10 +185,10 @@ function EvidenceDrawer({
             width="min(760px, calc(100vw - 24px))"
             title={
                 <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-                    <span className="ui-kicker" style={{color: '#9fb0c7'}}>
+                    <span className="ui-kicker" style={{color: 'var(--workspace-muted)'}}>
                         Full Evidence Drill-down
                     </span>
-                    <span className="ui-title-tight" style={{fontSize: 26, color: '#f8fafc'}}>
+                    <span className="ui-title-tight" style={{fontSize: 26, color: 'var(--workspace-ink)'}}>
                         {insight?.label ?? 'Evidence'}
                     </span>
                 </div>
@@ -217,8 +217,8 @@ function EvidenceDrawer({
                                 borderRadius: 999,
                                 padding: '6px 12px',
                                 border: '1px solid rgba(148,163,184,0.18)',
-                                background: 'rgba(15,23,42,0.32)',
-                                color: '#f8fafc',
+                                background: 'var(--workspace-wash)',
+                                color: 'var(--workspace-ink)',
                                 fontWeight: 700,
                             }}
                         >
@@ -229,21 +229,18 @@ function EvidenceDrawer({
             }
             styles={{
                 content: {
-                    background:
-                        'radial-gradient(circle at top right, rgba(94,231,255,0.08), transparent 26%), radial-gradient(circle at bottom left, rgba(255,90,54,0.10), transparent 30%), linear-gradient(180deg, rgba(8,11,19,0.98), rgba(12,18,29,0.96))',
-                    color: '#e2e8f0',
+                    background: 'var(--workspace-surface)',
+                    color: 'var(--workspace-ink)',
                 },
                 header: {
                     borderBottom: '1px solid rgba(148,163,184,0.10)',
                     padding: '18px 22px 16px',
-                    background:
-                        'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.00))',
-                    color: '#f8fafc',
+                    background: 'var(--workspace-surface)',
+                    color: 'var(--workspace-ink)',
                 },
                 body: {
                     padding: 22,
-                    background:
-                        'radial-gradient(circle at top right, rgba(94,231,255,0.05), transparent 24%), linear-gradient(180deg, rgba(10,14,24,0.98), rgba(12,18,29,0.96))',
+                    background: 'var(--workspace-surface)',
                 },
             }}
         >
@@ -254,13 +251,13 @@ function EvidenceDrawer({
                         padding: 18,
                         borderRadius: 20,
                         border: '1px solid rgba(255,255,255,0.08)',
-                        background: 'linear-gradient(180deg, rgba(9,13,22,0.92), rgba(15,23,42,0.84))',
+                        background: 'var(--workspace-surface)',
                     }}
                 >
-                    <Text style={{display: 'block', color: '#94a3b8', marginBottom: 8}}>
+                    <Text style={{display: 'block', color: 'var(--workspace-muted)', marginBottom: 8}}>
                         Evidence-backed trace
                     </Text>
-                    <Paragraph style={{margin: 0, color: '#cbd5e1'}}>
+                    <Paragraph style={{margin: 0, color: 'var(--workspace-muted)'}}>
                         Review snapshots stored for this run are shown below so you can verify the
                         signal against real player text instead of only trusting the summary.
                     </Paragraph>
@@ -276,7 +273,7 @@ function EvidenceDrawer({
                                     padding: 18,
                                     borderRadius: 20,
                                     border: '1px solid rgba(148,163,184,0.10)',
-                                    background: 'rgba(15,23,42,0.36)',
+                                    background: 'var(--workspace-surface)',
                                 }}
                             >
                                 <Skeleton
@@ -296,8 +293,8 @@ function EvidenceDrawer({
                         style={{
                             borderRadius: 20,
                             border: '1px solid rgba(239,68,68,0.18)',
-                            background: 'rgba(127,29,29,0.18)',
-                            color: '#fecaca',
+                            background: 'var(--workspace-accent-wash)',
+                            color: 'var(--workspace-accent)',
                             boxShadow: '0 16px 36px rgba(0,0,0,0.18)',
                             padding: '16px 18px',
                         }}
@@ -313,8 +310,8 @@ function EvidenceDrawer({
                                 style={{
                                     borderRadius: 12,
                                     border: '1px solid rgba(255,255,255,0.14)',
-                                    background: 'rgba(255,255,255,0.06)',
-                                    color: '#f8fafc',
+                                    background: 'var(--workspace-surface)',
+                                    color: 'var(--workspace-ink)',
                                     fontWeight: 700,
                                 }}
                             >
@@ -331,13 +328,13 @@ function EvidenceDrawer({
                             padding: 28,
                             borderRadius: 20,
                             border: '1px solid rgba(148,163,184,0.10)',
-                            background: 'rgba(15,23,42,0.32)',
+                            background: 'var(--workspace-wash)',
                         }}
                     >
                         <Empty
                             image={Empty.PRESENTED_IMAGE_SIMPLE}
                             description={
-                                <span style={{color: '#94a3b8'}}>
+                                <span style={{color: 'var(--workspace-muted)'}}>
                                     No evidence snapshots were returned for this label.
                                 </span>
                             }
@@ -358,8 +355,7 @@ function EvidenceDrawer({
                                         padding: 18,
                                         borderRadius: 20,
                                         border: '1px solid rgba(148,163,184,0.10)',
-                                        background:
-                                            'linear-gradient(180deg, rgba(9,13,22,0.92), rgba(15,23,42,0.84))',
+                                        background: 'var(--workspace-surface)',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         gap: 14,
@@ -385,17 +381,17 @@ function EvidenceDrawer({
                                             padding: 16,
                                             borderRadius: 18,
                                             border: theme?.border ?? '1px solid rgba(148,163,184,0.12)',
-                                            background: 'rgba(15,23,42,0.46)',
+                                            background: 'var(--workspace-wash)',
                                         }}
                                     >
-                                        <Text style={{display: 'block', color: '#94a3b8', marginBottom: 8}}>
+                                        <Text style={{display: 'block', color: 'var(--workspace-muted)', marginBottom: 8}}>
                                             Quote
                                         </Text>
                                         <Paragraph
                                             className="ui-copy-strong"
                                             style={{
                                                 margin: 0,
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 lineHeight: 1.8,
                                             }}
                                         >
@@ -408,16 +404,16 @@ function EvidenceDrawer({
                                             padding: 16,
                                             borderRadius: 18,
                                             border: '1px solid rgba(148,163,184,0.10)',
-                                            background: 'rgba(2,6,23,0.34)',
+                                            background: 'var(--workspace-wash)',
                                         }}
                                     >
-                                        <Text style={{display: 'block', color: '#94a3b8', marginBottom: 8}}>
+                                        <Text style={{display: 'block', color: 'var(--workspace-muted)', marginBottom: 8}}>
                                             <MessageOutlined /> Full review text
                                         </Text>
                                         <Paragraph
                                             style={{
                                                 margin: 0,
-                                                color: '#dbe5f1',
+                                                color: 'var(--workspace-ink)',
                                                 lineHeight: 1.8,
                                                 whiteSpace: 'pre-wrap',
                                             }}

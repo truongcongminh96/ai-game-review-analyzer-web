@@ -43,8 +43,8 @@ const buildCompareTone = (value: number) => {
     if (value > 0) {
         return {
             border: '1px solid rgba(153,176,112,0.24)',
-            background: 'rgba(70,88,44,0.22)',
-            color: '#d9e3b4',
+            background: 'var(--workspace-green-wash)',
+            color: 'var(--workspace-green)',
             prefix: '+',
         };
     }
@@ -52,16 +52,16 @@ const buildCompareTone = (value: number) => {
     if (value < 0) {
         return {
             border: '1px solid rgba(176,104,88,0.22)',
-            background: 'rgba(78,40,35,0.24)',
-            color: '#e3b0a3',
+            background: 'var(--workspace-accent-wash)',
+            color: 'var(--workspace-accent)',
             prefix: '',
         };
     }
 
     return {
         border: '1px solid rgba(148,163,184,0.22)',
-        background: 'rgba(30,41,59,0.24)',
-        color: '#cbd5e1',
+        background: 'var(--workspace-wash)',
+        color: 'var(--workspace-muted)',
         prefix: '',
     };
 };
@@ -90,7 +90,7 @@ const renderInsightCard = (
                     background: tone.background,
                 }}
             >
-                <Text style={{color: '#94a3b8'}}>No signal captured for {title.toLowerCase()} yet.</Text>
+                <Text style={{color: 'var(--workspace-muted)'}}>No signal captured for {title.toLowerCase()} yet.</Text>
             </div>
         );
     }
@@ -151,8 +151,8 @@ const renderInsightCard = (
                                     borderRadius: 999,
                                     padding: '4px 10px',
                                     border: tone.border,
-                                    background: 'rgba(15,23,42,0.32)',
-                                    color: '#f8fafc',
+                                    background: 'var(--workspace-wash)',
+                                    color: 'var(--workspace-ink)',
                                     fontWeight: 700,
                                 }}
                             >
@@ -165,7 +165,7 @@ const renderInsightCard = (
                                     borderRadius: 999,
                                     padding: '4px 10px',
                                     border: tone.border,
-                                    background: 'rgba(15,23,42,0.32)',
+                                    background: 'var(--workspace-wash)',
                                     color: tone.accent,
                                     fontWeight: 700,
                                 }}
@@ -176,16 +176,16 @@ const renderInsightCard = (
                     </div>
 
                     <div>
-                        <Title level={4} className="ui-title-tight" style={{margin: 0, color: '#f8fafc'}}>
+                        <Title level={4} className="ui-title-tight" style={{margin: 0, color: 'var(--workspace-ink)'}}>
                             {item.label}
                         </Title>
-                        <Paragraph style={{margin: '10px 0 0', color: '#cbd5e1'}}>
+                        <Paragraph style={{margin: '10px 0 0', color: 'var(--workspace-muted)'}}>
                             {item.summary}
                         </Paragraph>
                     </div>
 
                     {typeof item.severity === 'number' ? (
-                        <span style={{color: '#fca5a5', fontWeight: 700}}>
+                        <span style={{color: 'var(--workspace-accent)', fontWeight: 700}}>
                             Severity {item.severity}/5
                         </span>
                     ) : null}
@@ -195,17 +195,17 @@ const renderInsightCard = (
                             style={{
                                 borderRadius: 18,
                                 border: '1px solid rgba(255,255,255,0.08)',
-                                background: 'rgba(15,23,42,0.46)',
+                                background: 'var(--workspace-wash)',
                                 padding: 14,
                             }}
                         >
-                            <Text style={{display: 'block', color: '#94a3b8', marginBottom: 8}}>
+                            <Text style={{display: 'block', color: 'var(--workspace-muted)', marginBottom: 8}}>
                                 Sample evidence
                             </Text>
-                            <Paragraph style={{margin: 0, color: '#f8fafc', fontSize: 15, lineHeight: 1.7}}>
+                            <Paragraph style={{margin: 0, color: 'var(--workspace-ink)', fontSize: 15, lineHeight: 1.7}}>
                                 “{sample.quote}”
                             </Paragraph>
-                            <Text style={{display: 'block', marginTop: 10, color: '#94a3b8'}}>
+                            <Text style={{display: 'block', marginTop: 10, color: 'var(--workspace-muted)'}}>
                                 {formatEvidenceMeta(sample)}
                             </Text>
                         </div>
@@ -287,8 +287,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
 
     return (
         <SectionCard
-            title="Advanced Signal"
-            kicker="Beta Output"
+            title="Run details and history"
             icon={<ExperimentOutlined />}
             iconTone="hot"
             extra={
@@ -299,8 +298,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                         borderRadius: 999,
                         padding: '6px 12px',
                         border: '1px solid rgba(255,122,24,0.24)',
-                        background: 'rgba(255,122,24,0.14)',
-                        color: '#fed7aa',
+                        background: 'var(--workspace-accent-wash)',
+                        color: 'var(--workspace-amber)',
                         fontWeight: 700,
                     }}
                 >
@@ -315,15 +314,14 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                         padding: 18,
                         borderRadius: 20,
                         border: '1px solid rgba(255,255,255,0.08)',
-                        background:
-                            'linear-gradient(135deg, rgba(42,23,14,0.78), rgba(13,18,29,0.92))',
+                        background: 'var(--workspace-surface)',
                     }}
                 >
                     <div style={{display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap'}}>
                         <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
                             <Text
                                 style={{
-                                    color: '#fed7aa',
+                                    color: 'var(--workspace-amber)',
                                     fontWeight: 700,
                                     letterSpacing: '0.12em',
                                     textTransform: 'uppercase',
@@ -331,11 +329,6 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                             >
                                 Evidence-backed analysis
                             </Text>
-                            <Paragraph style={{margin: 0, color: '#cbd5e1', maxWidth: 760}}>
-                                Advanced mode runs the async pipeline, keeps history in the
-                                database, and returns richer insight objects with confidence scores
-                                and evidence samples.
-                            </Paragraph>
                         </div>
 
                         <Space wrap size={[10, 10]}>
@@ -346,8 +339,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                     borderRadius: 999,
                                     padding: '6px 12px',
                                     border: '1px solid rgba(255,255,255,0.10)',
-                                    background: 'rgba(15,23,42,0.32)',
-                                    color: '#f8fafc',
+                                    background: 'var(--workspace-wash)',
+                                    color: 'var(--workspace-ink)',
                                 }}
                             >
                                 <HistoryOutlined /> {report.overview.review_count ?? 0} reviews
@@ -359,8 +352,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                     borderRadius: 999,
                                     padding: '6px 12px',
                                     border: '1px solid rgba(255,255,255,0.10)',
-                                    background: 'rgba(15,23,42,0.32)',
-                                    color: '#d6f9ff',
+                                    background: 'var(--workspace-wash)',
+                                    color: 'var(--workspace-green)',
                                 }}
                             >
                                 status {report.status}
@@ -373,8 +366,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                         borderRadius: 999,
                                         padding: '6px 12px',
                                         border: '1px solid rgba(255,122,24,0.24)',
-                                        background: 'rgba(255,122,24,0.10)',
-                                        color: '#fed7aa',
+                                        background: 'var(--workspace-accent-wash)',
+                                        color: 'var(--workspace-amber)',
                                     }}
                                 >
                                     est. {report.queue_debug.estimated_batch_count} batches
@@ -388,8 +381,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                         borderRadius: 999,
                                         padding: '6px 12px',
                                         border: '1px solid rgba(153,176,112,0.24)',
-                                        background: 'rgba(70,88,44,0.22)',
-                                        color: '#d9e3b4',
+                                        background: 'var(--workspace-green-wash)',
+                                        color: 'var(--workspace-green)',
                                     }}
                                 >
                                     actual {report.debug.batch_count} batches
@@ -410,21 +403,20 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                         padding: 18,
                                         borderRadius: 20,
                                         border: '1px solid rgba(255,122,24,0.18)',
-                                        background:
-                                            'linear-gradient(180deg, rgba(66,33,16,0.60), rgba(15,23,42,0.94))',
+                                        background: 'var(--workspace-surface)',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         gap: 10,
                                     }}
                                 >
-                                    <Text style={{color: '#fed7aa', fontWeight: 700}}>
+                                    <Text style={{color: 'var(--workspace-amber)', fontWeight: 700}}>
                                         Queue estimate
                                     </Text>
-                                    <Text style={{color: '#f8fafc'}}>
+                                    <Text style={{color: 'var(--workspace-ink)'}}>
                                         {report.queue_debug.estimated_batch_count} AI batches across{' '}
                                         {report.queue_debug.estimated_review_fetch_pages} Steam fetch pages
                                     </Text>
-                                    <Text style={{color: '#94a3b8'}}>
+                                    <Text style={{color: 'var(--workspace-muted)'}}>
                                         Limits {report.queue_debug.batch_size_limit} reviews/batch and{' '}
                                         {report.queue_debug.batch_char_limit.toLocaleString()} chars/batch
                                     </Text>
@@ -441,21 +433,20 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                         padding: 18,
                                         borderRadius: 20,
                                         border: '1px solid rgba(153,176,112,0.18)',
-                                        background:
-                                            'linear-gradient(180deg, rgba(46,58,30,0.62), rgba(15,23,42,0.96))',
+                                        background: 'var(--workspace-surface)',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         gap: 10,
                                     }}
                                 >
-                                    <Text style={{color: '#d9e3b4', fontWeight: 700}}>
+                                    <Text style={{color: 'var(--workspace-green)', fontWeight: 700}}>
                                         Execution debug
                                     </Text>
-                                    <Text style={{color: '#f8fafc'}}>
+                                    <Text style={{color: 'var(--workspace-ink)'}}>
                                         {report.debug.batch_count} actual AI batches
                                         {actualBatchSizes ? ` • sizes ${actualBatchSizes}` : ''}
                                     </Text>
-                                    <Text style={{color: '#94a3b8'}}>
+                                    <Text style={{color: 'var(--workspace-muted)'}}>
                                         Limits {report.debug.batch_size_limit} reviews/batch and{' '}
                                         {report.debug.batch_char_limit.toLocaleString()} chars/batch
                                     </Text>
@@ -469,25 +460,22 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                     <Col xs={24} lg={8}>
                         {renderInsightCard('Top Praise', report.praises[0], {
                             border: '1px solid rgba(153,176,112,0.18)',
-                            background:
-                                'linear-gradient(180deg, rgba(46,58,30,0.66), rgba(15,23,42,0.96))',
-                            accent: '#d9e3b4',
+                            background: 'var(--workspace-surface)',
+                            accent: 'var(--workspace-green)',
                         }, onSelectInsight)}
                     </Col>
                     <Col xs={24} lg={8}>
                         {renderInsightCard('Top Issue', report.issues[0], {
                             border: '1px solid rgba(176,104,88,0.18)',
-                            background:
-                                'linear-gradient(180deg, rgba(77,37,33,0.66), rgba(15,23,42,0.96))',
-                            accent: '#fda4af',
+                            background: 'var(--workspace-surface)',
+                            accent: 'var(--workspace-accent)',
                         }, onSelectInsight)}
                     </Col>
                     <Col xs={24} lg={8}>
                         {renderInsightCard('Top Topic', report.topics[0], {
                             border: '1px solid rgba(94,231,255,0.18)',
-                            background:
-                                'linear-gradient(180deg, rgba(22,53,62,0.66), rgba(15,23,42,0.96))',
-                            accent: '#d6f9ff',
+                            background: 'var(--workspace-surface)',
+                            accent: 'var(--workspace-green)',
                         }, onSelectInsight)}
                     </Col>
                 </Row>
@@ -498,8 +486,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                         padding: 18,
                         borderRadius: 20,
                         border: '1px solid rgba(255,255,255,0.08)',
-                        background:
-                            'linear-gradient(180deg, rgba(9,13,22,0.92), rgba(15,23,42,0.84))',
+                        background: 'var(--workspace-surface)',
                     }}
                 >
                     <div
@@ -512,10 +499,10 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                         }}
                     >
                         <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-                            <Text style={{color: '#f8fafc', fontWeight: 700}}>
+                            <Text style={{color: 'var(--workspace-ink)', fontWeight: 700}}>
                                 Compare with previous Advanced run
                             </Text>
-                            <Text style={{color: '#94a3b8'}}>
+                            <Text style={{color: 'var(--workspace-muted)'}}>
                                 Pulls recent history for this game and compares the last stored run
                                 against the current one.
                             </Text>
@@ -528,8 +515,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                             style={{
                                 borderRadius: 14,
                                 border: '1px solid rgba(94,231,255,0.18)',
-                                background: 'rgba(94,231,255,0.10)',
-                                color: '#d6f9ff',
+                                background: 'var(--workspace-green-wash)',
+                                color: 'var(--workspace-green)',
                                 fontWeight: 700,
                             }}
                         >
@@ -538,12 +525,12 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                     </div>
 
                     {compareError ? (
-                        <Text style={{color: '#fca5a5'}}>{compareError}</Text>
+                        <Text style={{color: 'var(--workspace-accent)'}}>{compareError}</Text>
                     ) : null}
 
                     {compareData ? (
                         <Space direction="vertical" size={14} style={{width: '100%'}}>
-                            <Paragraph style={{margin: 0, color: '#cbd5e1'}}>
+                            <Paragraph style={{margin: 0, color: 'var(--workspace-muted)'}}>
                                 {compareData.summary}
                             </Paragraph>
 
@@ -588,8 +575,8 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                                 borderRadius: 999,
                                                 padding: '6px 12px',
                                                 border: '1px solid rgba(255,122,24,0.18)',
-                                                background: 'rgba(255,122,24,0.10)',
-                                                color: '#fed7aa',
+                                                background: 'var(--workspace-accent-wash)',
+                                                color: 'var(--workspace-amber)',
                                             }}
                                         >
                                             {issue.label}: {issue.change}
