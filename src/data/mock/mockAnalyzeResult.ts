@@ -460,6 +460,8 @@ const FALLBACK_ENTRY: MockCatalogEntry = {
     },
 };
 
+export const hasMockAnalysis = (appId: string) => Object.hasOwn(MOCK_CATALOG, appId);
+
 const getMockEntry = (appId: string) => MOCK_CATALOG[appId] ?? FALLBACK_ENTRY;
 
 const findMockEntryByRunId = (runId: string) =>
@@ -487,6 +489,10 @@ export const getMockAnalyzeApiResponse = (
     appId: string,
     mode: AnalysisMode = 'standard'
 ): AnalyzeApiResponse => {
+    if (!hasMockAnalysis(appId)) {
+        throw new Error('Demo reviews are unavailable for this game. Choose a game from the sample list.');
+    }
+
     const entry = getMockEntry(appId);
 
     return mode === 'advanced'

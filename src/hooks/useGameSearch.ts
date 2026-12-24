@@ -1,5 +1,6 @@
 import {useState} from 'react';
-import {mockGames} from '../data/mock/mockGames';
+import {env} from '../config/env';
+import {demoGames, mockGames} from '../data/mock/mockGames';
 import type {GameOption} from '../types/game';
 import {DEFAULT_GAME_QUERY, MAX_GAME_SUGGESTIONS} from '../utils/constants';
 
@@ -38,7 +39,7 @@ export const useGameSearch = (initialQuery = DEFAULT_GAME_QUERY) => {
 
     const normalizedQuery = query.trim().toLowerCase();
 
-    const suggestions = mockGames
+    const suggestions = (env.mockMode ? demoGames : mockGames)
         .filter((game) => {
             if (!normalizedQuery) {
                 return true;

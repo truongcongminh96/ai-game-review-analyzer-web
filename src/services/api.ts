@@ -344,6 +344,7 @@ export const analyzeReviews = async (
     const mode = resolveMode(options?.mode);
 
     if (env.mockMode) {
+        const response = getMockAnalyzeApiResponse(appId, mode);
         emitProgress(options, {
             message: buildProgressMessage(undefined, 100, undefined, mode),
             progressPercent: 100,
@@ -351,7 +352,7 @@ export const analyzeReviews = async (
             stage: mode === 'advanced' ? 'completed' : undefined,
         });
 
-        return Promise.resolve<AnalyzeApiResponse>(getMockAnalyzeApiResponse(appId, mode));
+        return response;
     }
 
     try {

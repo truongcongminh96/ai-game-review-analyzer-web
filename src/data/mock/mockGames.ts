@@ -1,4 +1,5 @@
 import type {GameOption} from '../../types/game';
+import {hasMockAnalysis} from './mockAnalyzeResult';
 
 export const mockGames: GameOption[] = [
     {
@@ -44,3 +45,5 @@ export const mockGames: GameOption[] = [
         releaseYear: 2017,
     },
 ];
+
+export const demoGames = mockGames.filter(({appId}) => hasMockAnalysis(appId));

@@ -1,5 +1,6 @@
 import {ArrowUpOutlined, CheckOutlined, PlaySquareOutlined} from '@ant-design/icons';
-import {mockGames} from '../../data/mock/mockGames';
+import {env} from '../../config/env';
+import {demoGames, mockGames} from '../../data/mock/mockGames';
 import type {GameOption} from '../../types/game';
 import {buildSteamCapsuleImage, buildSteamHeaderImage} from '../../utils/steam';
 
@@ -9,7 +10,7 @@ type HeroGameShowcaseProps = {
 };
 
 function HeroGameShowcase({selectedGame, onSelect}: HeroGameShowcaseProps) {
-    const sampleGames = mockGames.slice(0, 4);
+    const sampleGames = env.mockMode ? demoGames : mockGames.slice(0, 4);
 
     return (
         <section className="workspace-panel game-library" aria-labelledby="game-library-title">
