@@ -18,17 +18,10 @@
     font-family: var(--font-body);
     line-height: 1.5;
     font-weight: 400;
-    color: #e5eefb;
-    background:
-        radial-gradient(circle at top left, rgba(94, 231, 255, 0.10), transparent 26%),
-        radial-gradient(circle at 82% 14%, rgba(255, 90, 54, 0.12), transparent 22%),
-        radial-gradient(circle at 50% 120%, rgba(255, 122, 24, 0.10), transparent 28%),
-        linear-gradient(180deg, #05070d 0%, #090d17 42%, #111827 100%);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
 }
 
 * {
@@ -40,16 +33,6 @@ body,
 #root {
     margin: 0;
     min-height: 100%;
-}
-
-body {
-    font-family: var(--font-body);
-    background:
-        radial-gradient(circle at top left, rgba(94, 231, 255, 0.10), transparent 26%),
-        radial-gradient(circle at 82% 14%, rgba(255, 90, 54, 0.12), transparent 22%),
-        radial-gradient(circle at 50% 120%, rgba(255, 122, 24, 0.10), transparent 28%),
-        linear-gradient(180deg, #05070d 0%, #090d17 42%, #111827 100%);
-    color: #e5eefb;
 }
 
 body,
@@ -2267,112 +2250,6 @@ a {
     background: linear-gradient(90deg, #814137, #c57a69);
 }
 
-/* ===== Ant Design styles for the documentation pages ===== */
-
-.workspace-document .ant-typography {
-    color: #e2e8f0 !important;
-}
-
-.workspace-document .ant-typography-secondary {
-    color: #94a3b8 !important;
-}
-
-.workspace-document .ant-card-head-title {
-    color: #f8fafc !important;
-}
-
-.workspace-document .ant-card {
-    color: #e2e8f0 !important;
-}
-
-.workspace-document .ant-list-item {
-    color: #e2e8f0 !important;
-}
-
-
-
-.workspace-document .ant-input,
-.workspace-document .ant-input-number,
-.workspace-document .ant-input-number-input,
-.workspace-document .ant-select-selector,
-.workspace-document .ant-select-selection-search-input,
-.workspace-document .ant-select-selection-item,
-.workspace-document .ant-select-selection-placeholder,
-.workspace-document .ant-input-affix-wrapper,
-.workspace-document .ant-select-auto-complete {
-    color: #e2e8f0 !important;
-}
-
-.workspace-document .ant-input,
-.workspace-document .ant-input-number,
-.workspace-document .ant-input-affix-wrapper,
-.workspace-document .ant-select-selector {
-    background: linear-gradient(180deg, rgba(8, 11, 19, 0.92), rgba(12, 18, 29, 0.84)) !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 14px !important;
-    box-shadow: none !important;
-}
-
-.workspace-document .ant-input::placeholder,
-.workspace-document .ant-select-selection-placeholder,
-.workspace-document .ant-input-number-input::placeholder {
-    color: #94a3b8 !important;
-}
-
-.workspace-document .ant-input:hover,
-.workspace-document .ant-input:focus,
-.workspace-document .ant-input-affix-wrapper:hover,
-.workspace-document .ant-input-affix-wrapper:focus-within,
-.workspace-document .ant-input-number:hover,
-.workspace-document .ant-input-number-focused,
-.workspace-document .ant-select-selector:hover,
-.workspace-document .ant-select-focused .ant-select-selector {
-    border-color: rgba(94, 231, 255, 0.42) !important;
-    box-shadow:
-        0 0 0 3px rgba(94, 231, 255, 0.10),
-        0 0 18px rgba(255, 90, 54, 0.12) !important;
-}
-
-.workspace-document .ant-select-dropdown {
-    background: #0b111b !important;
-    border: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35) !important;
-}
-
-.workspace-document .ant-select-item {
-    color: #e2e8f0 !important;
-    border-radius: 10px;
-}
-
-.workspace-document .ant-select-item-option-active {
-    background: rgba(255, 90, 54, 0.10) !important;
-}
-
-.workspace-document .ant-select-item-option-selected {
-    background: linear-gradient(90deg, rgba(255, 90, 54, 0.16), rgba(94, 231, 255, 0.10)) !important;
-}
-
-.workspace-document .ant-card-head {
-    background: transparent !important;
-}
-
-.workspace-document .ant-card-body {
-    color: #e2e8f0 !important;
-}
-
-.workspace-document .ant-tag {
-    font-weight: 500;
-}
-
-.workspace-document .ant-empty-description {
-    color: #94a3b8 !important;
-}
-
-.workspace-document .ant-empty-normal {
-    color: #94a3b8 !important;
-}
-
 .empty-state-card,
 .empty-state-card .ant-card-body {
     background: rgba(15, 23, 42, 0.72) !important;
@@ -2391,29 +2268,6 @@ a {
 
 .empty-state-illustration .ant-empty-image {
     margin-bottom: 12px !important;
-}
-
-.workspace-document .ant-skeleton-title,
-.workspace-document .ant-skeleton-paragraph > li {
-    background: linear-gradient(
-            90deg,
-            rgba(51, 65, 85, 0.35) 25%,
-            rgba(71, 85, 105, 0.55) 37%,
-            rgba(51, 65, 85, 0.35) 63%
-    ) !important;
-}
-
-.workspace-document .ant-alert-message {
-    color: #fee2e2 !important;
-    font-weight: 600;
-}
-
-.workspace-document .ant-alert-description {
-    color: #fecaca !important;
-}
-
-.workspace-document .ant-input-affix-wrapper input.ant-input {
-    padding-left: 12px !important;
 }
 
 .loading-card {

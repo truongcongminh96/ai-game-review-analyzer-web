@@ -10,8 +10,8 @@ function RepoStructure() {
         <div
             className="repo-structure hud-shell hud-angled-shell"
             style={{
-                background: 'rgba(15,23,42,0.72)',
-                border: '1px solid rgba(148,163,184,0.12)',
+                background: 'var(--workspace-surface)',
+                border: '1px solid var(--workspace-border)',
                 borderRadius: 20,
                 padding: 24,
                 boxShadow: '0 18px 48px rgba(2,6,23,0.18)',
@@ -30,7 +30,7 @@ function RepoStructure() {
                                 className="ui-title-tight"
                                 style={{
                                     margin: 0,
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                     fontSize: 22,
                                     fontWeight: 700,
                                 }}
@@ -44,7 +44,7 @@ function RepoStructure() {
                         className="ui-copy-muted"
                         style={{
                             margin: '10px 0 0',
-                            color: '#94a3b8',
+                            color: 'var(--workspace-muted)',
                             maxWidth: 920,
                         }}
                     >
@@ -63,9 +63,9 @@ function RepoStructure() {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '4px 10px',
-                                border: '1px solid rgba(96,165,250,0.20)',
-                                background: 'rgba(96,165,250,0.10)',
-                                color: '#bfdbfe',
+                                border: '1px solid rgba(163,66,47,0.20)',
+                                background: 'rgba(163,66,47,0.10)',
+                                color: 'var(--workspace-accent)',
                             }}
                         >
                             {section.badge}: {section.title}
@@ -79,7 +79,7 @@ function RepoStructure() {
                         {
                             key: 'repo-tree',
                             label: (
-                                <Text style={{color: '#f8fafc', fontWeight: 600}}>
+                                <Text style={{color: 'var(--workspace-ink)', fontWeight: 600}}>
                                     Open full repository tree
                                 </Text>
                             ),
@@ -89,14 +89,14 @@ function RepoStructure() {
                                     style={{
                                         padding: 18,
                                         borderRadius: 18,
-                                        border: '1px solid rgba(148,163,184,0.10)',
-                                        background: '#020617',
+                                        border: '1px solid var(--workspace-border)',
+                                        background: 'var(--workspace-wash)',
                                     }}
                                 >
                                     <pre
                                         style={{
                                             margin: 0,
-                                            color: '#cbd5e1',
+                                            color: 'var(--workspace-muted)',
                                             fontSize: 14,
                                             lineHeight: 1.8,
                                             overflowX: 'auto',
@@ -110,8 +110,8 @@ function RepoStructure() {
                             ),
                             style: {
                                 borderRadius: 18,
-                                background: 'rgba(2,6,23,0.34)',
-                                border: '1px solid rgba(148,163,184,0.10)',
+                                background: 'var(--workspace-wash)',
+                                border: '1px solid var(--workspace-border)',
                             },
                         },
                     ]}

@@ -62,8 +62,8 @@ function SourceReviewPage() {
             <Card
                 className="hud-shell hud-angled-shell source-review-hero"
                 style={{
-                    background: 'linear-gradient(135deg, rgba(15,23,42,0.92), rgba(17,24,39,0.88))',
-                    border: '1px solid rgba(148,163,184,0.12)',
+                    background: 'var(--workspace-surface)',
+                    border: '1px solid var(--workspace-border)',
                     borderRadius: 24,
                     overflow: 'hidden',
                     boxShadow: '0 24px 80px rgba(2,6,23,0.32)',
@@ -81,9 +81,9 @@ function SourceReviewPage() {
                             margin: 0,
                             borderRadius: 999,
                             padding: '6px 12px',
-                            border: '1px solid rgba(96,165,250,0.20)',
-                            background: 'rgba(96,165,250,0.10)',
-                            color: '#bfdbfe',
+                            border: '1px solid rgba(163,66,47,0.20)',
+                            background: 'rgba(163,66,47,0.10)',
+                            color: 'var(--workspace-accent)',
                             fontWeight: 600,
                         }}
                     >
@@ -101,7 +101,7 @@ function SourceReviewPage() {
                                 level={2}
                                 style={{
                                     margin: 0,
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                 }}
                             >
                                 Inspect the backend architecture behind the demo
@@ -113,7 +113,7 @@ function SourceReviewPage() {
                         className="ui-copy-muted"
                         style={{
                             margin: 0,
-                            color: '#94a3b8',
+                            color: 'var(--workspace-muted)',
                             fontSize: 16,
                             lineHeight: 1.8,
                             maxWidth: 980,
@@ -131,8 +131,8 @@ function SourceReviewPage() {
                             padding: '14px 16px',
                             borderRadius: 18,
                             background:
-                                'linear-gradient(135deg, rgba(8,11,18,0.72), rgba(19,28,45,0.52))',
-                            border: '1px solid rgba(148,163,184,0.10)',
+                                'var(--workspace-surface)',
+                            border: '1px solid var(--workspace-border)',
                         }}
                     >
                         <Space wrap size={[8, 8]}>
@@ -142,9 +142,9 @@ function SourceReviewPage() {
                                     margin: 0,
                                     borderRadius: 999,
                                     padding: '5px 10px',
-                                    border: '1px solid rgba(94,231,255,0.20)',
-                                    background: 'rgba(94,231,255,0.10)',
-                                    color: '#d6f9ff',
+                                    border: '1px solid rgba(59,102,83,0.20)',
+                                    background: 'rgba(59,102,83,0.10)',
+                                    color: 'var(--workspace-green)',
                                 }}
                             >
                                 Focus: {activeFileName}
@@ -155,9 +155,9 @@ function SourceReviewPage() {
                                     margin: 0,
                                     borderRadius: 999,
                                     padding: '5px 10px',
-                                    border: '1px solid rgba(255,90,54,0.18)',
-                                    background: 'rgba(255,90,54,0.10)',
-                                    color: '#ffd7c9',
+                                    border: '1px solid rgba(163,66,47,0.18)',
+                                    background: 'rgba(163,66,47,0.10)',
+                                    color: 'var(--workspace-accent)',
                                 }}
                             >
                                 Layer: {activeSectionTitle}
@@ -169,9 +169,9 @@ function SourceReviewPage() {
                                         margin: 0,
                                         borderRadius: 999,
                                         padding: '5px 10px',
-                                        border: '1px solid rgba(255,122,24,0.18)',
-                                        background: 'rgba(255,122,24,0.10)',
-                                        color: '#fed7aa',
+                                        border: '1px solid rgba(133,90,39,0.18)',
+                                        background: 'rgba(133,90,39,0.10)',
+                                        color: 'var(--workspace-amber)',
                                     }}
                                 >
                                     Step 0{activeStep} mapped
@@ -188,9 +188,9 @@ function SourceReviewPage() {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '6px 12px',
-                                border: '1px solid rgba(34,211,238,0.20)',
-                                background: 'rgba(34,211,238,0.10)',
-                                color: '#67e8f9',
+                                border: '1px solid rgba(59,102,83,0.20)',
+                                background: 'rgba(59,102,83,0.10)',
+                                color: 'var(--workspace-green)',
                             }}
                         >
                             Go Backend Standard + Advanced
@@ -203,9 +203,9 @@ function SourceReviewPage() {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '6px 12px',
-                                border: '1px solid rgba(168,85,247,0.20)',
-                                background: 'rgba(168,85,247,0.10)',
-                                color: '#d8b4fe',
+                                border: '1px solid rgba(108,77,113,0.20)',
+                                background: 'rgba(108,77,113,0.10)',
+                                color: '#6b4d71',
                             }}
                         >
                             MySQL + Postgres Ready
@@ -218,9 +218,9 @@ function SourceReviewPage() {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '6px 12px',
-                                border: '1px solid rgba(250,204,21,0.20)',
-                                background: 'rgba(250,204,21,0.10)',
-                                color: '#fcd34d',
+                                border: '1px solid rgba(133,90,39,0.20)',
+                                background: 'rgba(133,90,39,0.10)',
+                                color: 'var(--workspace-amber)',
                             }}
                         >
                             Migration CLI Included
@@ -234,8 +234,8 @@ function SourceReviewPage() {
             <Card
                         className="hud-shell hud-angled-shell source-review-flow"
                         style={{
-                            background: 'rgba(15,23,42,0.72)',
-                            border: '1px solid rgba(148,163,184,0.12)',
+                            background: 'var(--workspace-surface)',
+                            border: '1px solid var(--workspace-border)',
                             borderRadius: 20,
                         }}
                         styles={{
@@ -254,7 +254,7 @@ function SourceReviewPage() {
                                         <Title
                                             className="ui-title-tight"
                                             level={4}
-                                            style={{color: '#f8fafc', margin: 0}}
+                                            style={{color: 'var(--workspace-ink)', margin: 0}}
                                         >
                                             Layer Walkthrough
                                         </Title>
@@ -263,7 +263,7 @@ function SourceReviewPage() {
                                 <Paragraph
                                     className="ui-copy-muted"
                                     style={{
-                                        color: '#94a3b8',
+                                        color: 'var(--workspace-muted)',
                                         margin: '8px 0 0',
                                     }}
                                 >
@@ -279,9 +279,9 @@ function SourceReviewPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '4px 10px',
-                                            border: '1px solid rgba(34,211,238,0.20)',
-                                            background: 'rgba(34,211,238,0.10)',
-                                            color: '#67e8f9',
+                                            border: '1px solid rgba(59,102,83,0.20)',
+                                            background: 'rgba(59,102,83,0.10)',
+                                            color: 'var(--workspace-green)',
                                         }}
                                     >
                                         {sourceSections.length} layers
@@ -293,9 +293,9 @@ function SourceReviewPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '4px 10px',
-                                            border: '1px solid rgba(168,85,247,0.20)',
-                                            background: 'rgba(168,85,247,0.10)',
-                                            color: '#d8b4fe',
+                                            border: '1px solid rgba(108,77,113,0.20)',
+                                            background: 'rgba(108,77,113,0.10)',
+                                            color: '#6b4d71',
                                         }}
                                     >
                                         {sourceFiles.length} curated files
@@ -307,9 +307,9 @@ function SourceReviewPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '4px 10px',
-                                            border: '1px solid rgba(250,204,21,0.20)',
-                                            background: 'rgba(250,204,21,0.10)',
-                                            color: '#fcd34d',
+                                            border: '1px solid rgba(133,90,39,0.20)',
+                                            background: 'rgba(133,90,39,0.10)',
+                                            color: 'var(--workspace-amber)',
                                         }}
                                     >
                                         2 database drivers
@@ -331,13 +331,13 @@ function SourceReviewPage() {
                                                     padding: 16,
                                                     borderRadius: 18,
                                                     background: isActive
-                                                        ? 'linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.22))'
-                                                        : 'linear-gradient(135deg, rgba(30,41,59,0.75), rgba(15,23,42,0.86))',
+                                                        ? 'var(--workspace-accent-wash)'
+                                                        : 'var(--workspace-surface)',
                                                     border: isActive
-                                                        ? '1px solid rgba(96,165,250,0.45)'
-                                                        : '1px solid rgba(148,163,184,0.12)',
+                                                        ? '1px solid rgba(163,66,47,0.45)'
+                                                        : '1px solid var(--workspace-border)',
                                                     boxShadow: isActive
-                                                        ? '0 0 24px rgba(96,165,250,0.24)'
+                                                        ? '0 0 24px rgba(163,66,47,0.24)'
                                                         : 'none',
                                                     transform: isActive ? 'translateY(-2px)' : 'none',
                                                     transition: 'all 0.25s ease',
@@ -352,11 +352,11 @@ function SourceReviewPage() {
                                                         alignItems: 'center',
                                                         justifyContent: 'center',
                                                         marginBottom: 12,
-                                                        background: isActive ? 'rgba(96,165,250,0.22)' : 'rgba(96,165,250,0.14)',
+                                                        background: isActive ? 'rgba(163,66,47,0.22)' : 'rgba(163,66,47,0.14)',
                                                         border: isActive
-                                                            ? '1px solid rgba(147,197,253,0.45)'
-                                                            : '1px solid rgba(96,165,250,0.20)',
-                                                        color: '#bfdbfe',
+                                                            ? '1px solid rgba(163,66,47,0.45)'
+                                                            : '1px solid rgba(163,66,47,0.20)',
+                                                        color: 'var(--workspace-accent)',
                                                         fontWeight: 700,
                                                         fontSize: 13,
                                                     }}
@@ -366,7 +366,7 @@ function SourceReviewPage() {
 
                                                 <div
                                                     style={{
-                                                        color: '#f8fafc',
+                                                        color: 'var(--workspace-ink)',
                                                         fontWeight: 700,
                                                         fontSize: 15,
                                                         marginBottom: 8,
@@ -377,7 +377,7 @@ function SourceReviewPage() {
 
                                                 <div
                                                     style={{
-                                                        color: isActive ? '#cbd5e1' : '#94a3b8',
+                                                        color: isActive ? 'var(--workspace-muted)' : 'var(--workspace-muted)',
                                                         fontSize: 13,
                                                         lineHeight: 1.7,
                                                     }}
@@ -410,8 +410,8 @@ function SourceReviewPage() {
                             </div>
                         }
                         style={{
-                            background: 'rgba(15,23,42,0.72)',
-                            border: '1px solid rgba(148,163,184,0.12)',
+                            background: 'var(--workspace-surface)',
+                            border: '1px solid var(--workspace-border)',
                             borderRadius: 20,
                             minHeight: 520,
                         }}
@@ -424,7 +424,7 @@ function SourceReviewPage() {
                             <Paragraph
                                 style={{
                                     margin: 0,
-                                    color: '#94a3b8',
+                                    color: 'var(--workspace-muted)',
                                 }}
                             >
                                 Each layer can be expanded when needed. The persistence examples use
@@ -438,17 +438,17 @@ function SourceReviewPage() {
                                     padding: '14px 16px',
                                     borderRadius: 18,
                                     background:
-                                        'linear-gradient(135deg, rgba(8,11,18,0.78), rgba(19,28,45,0.52))',
-                                    border: '1px solid rgba(148,163,184,0.10)',
+                                        'var(--workspace-surface)',
+                                    border: '1px solid var(--workspace-border)',
                                 }}
                             >
-                                <Text style={{display: 'block', color: '#94a3b8', marginBottom: 6}}>
+                                <Text style={{display: 'block', color: 'var(--workspace-muted)', marginBottom: 6}}>
                                     Current focus
                                 </Text>
-                                <Text style={{display: 'block', color: '#f8fafc', fontWeight: 700}}>
+                                <Text style={{display: 'block', color: 'var(--workspace-ink)', fontWeight: 700}}>
                                     {activeFile.title}
                                 </Text>
-                                <Text style={{color: '#67e8f9', fontSize: 13}}>
+                                <Text style={{color: 'var(--workspace-green)', fontSize: 13}}>
                                     {activeFile.path}
                                 </Text>
                             </div>
@@ -473,9 +473,9 @@ function SourceReviewPage() {
                                                     margin: 0,
                                                     borderRadius: 999,
                                                     padding: '4px 10px',
-                                                    border: '1px solid rgba(96,165,250,0.20)',
-                                                    background: 'rgba(96,165,250,0.10)',
-                                                    color: '#bfdbfe',
+                                                    border: '1px solid rgba(163,66,47,0.20)',
+                                                    background: 'rgba(163,66,47,0.10)',
+                                                    color: 'var(--workspace-accent)',
                                                 }}
                                             >
                                                 {section.badge}
@@ -483,21 +483,21 @@ function SourceReviewPage() {
 
                                             <span
                                                 style={{
-                                                    color: '#f8fafc',
+                                                    color: 'var(--workspace-ink)',
                                                     fontWeight: 700,
                                                 }}
                                             >
                                                 {section.title}
                                             </span>
 
-                                            <Text style={{color: '#94a3b8'}}>
+                                            <Text style={{color: 'var(--workspace-muted)'}}>
                                                 {files.length} files
                                             </Text>
                                         </Space>
                                     ),
                                     children: (
                                         <Space orientation="vertical" size={12} style={{width: '100%'}}>
-                                            <Text style={{color: '#94a3b8'}}>
+                                            <Text style={{color: 'var(--workspace-muted)'}}>
                                                 {section.description}
                                             </Text>
 
@@ -514,16 +514,16 @@ function SourceReviewPage() {
                                                                 padding: '10px 14px',
                                                                 borderRadius: 14,
                                                                 background: isActive
-                                                                    ? 'linear-gradient(135deg, rgba(59,130,246,0.16), rgba(168,85,247,0.14))'
-                                                                    : 'rgba(30,41,59,0.55)',
+                                                                    ? 'var(--workspace-accent-wash)'
+                                                                    : 'var(--workspace-wash)',
                                                                 border: isActive
-                                                                    ? '1px solid rgba(96,165,250,0.30)'
-                                                                    : '1px solid rgba(148,163,184,0.10)',
-                                                                color: isActive ? '#f8fafc' : '#cbd5e1',
+                                                                    ? '1px solid rgba(163,66,47,0.30)'
+                                                                    : '1px solid var(--workspace-border)',
+                                                                color: isActive ? 'var(--workspace-ink)' : 'var(--workspace-muted)',
                                                                 fontSize: 12,
                                                                 cursor: 'pointer',
                                                                 transition: 'all 0.2s ease',
-                                                                boxShadow: isActive ? '0 10px 24px rgba(37,99,235,0.12)' : 'none',
+                                                                boxShadow: isActive ? '0 10px 24px rgba(163,66,47,0.12)' : 'none',
                                                             }}
                                                         >
                                                             <div style={{display: 'flex', flexDirection: 'column', gap: 4}}>
@@ -531,7 +531,7 @@ function SourceReviewPage() {
                                                                 <span
                                                                     style={{
                                                                         fontSize: 12,
-                                                                        color: isActive ? 'rgba(226,232,240,0.78)' : '#94a3b8',
+                                                                        color: isActive ? 'var(--workspace-muted)' : 'var(--workspace-muted)',
                                                                     }}
                                                                 >
                                                                     {file.title}
@@ -546,8 +546,8 @@ function SourceReviewPage() {
                                     style: {
                                         marginBottom: 10,
                                         borderRadius: 18,
-                                        background: 'rgba(2,6,23,0.34)',
-                                        border: '1px solid rgba(148,163,184,0.10)',
+                                        background: 'var(--workspace-wash)',
+                                        border: '1px solid var(--workspace-border)',
                                     },
                                 }))}
                             />

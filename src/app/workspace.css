@@ -11,11 +11,9 @@
     --workspace-green: #3b6653;
     --workspace-green-wash: #e7eee4;
     --workspace-amber: #855a27;
+    --workspace-amber-wash: #f4ebd7;
     --workspace-ui: "Inter", "Segoe UI", sans-serif;
     --workspace-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-}
-
-body {
     background: var(--workspace-paper);
     color: var(--workspace-ink);
     color-scheme: light;
@@ -246,7 +244,7 @@ body {
 }
 
 .workspace-icon-hot {
-    background: #f4ebd7;
+    background: var(--workspace-amber-wash);
     color: var(--workspace-amber);
 }
 
@@ -806,11 +804,6 @@ button.advanced-insight:hover {
 .workspace-document {
     --font-display: var(--workspace-serif);
     min-width: 0;
-    padding: clamp(8px, 1.6vw, 20px);
-    border-radius: 10px;
-    background: #221f1c;
-    color: #f5eee3;
-    color-scheme: dark;
 }
 
 .workspace-document .hud-scan-sweep,
@@ -820,22 +813,54 @@ button.advanced-insight:hover {
 .workspace-document .hud-panel::before,
 .workspace-document .hud-panel::after,
 .workspace-document .hud-step-card::before,
-.workspace-document .hud-step-card::after {
+.workspace-document .hud-step-card::after,
+.workspace-document .hud-stat-card::before,
+.workspace-document .hud-stat-card::after,
+.workspace-document .hud-divider::before,
+.workspace-document .hud-divider::after {
     display: none;
 }
 
-.workspace-document .ant-card.hud-shell,
-.workspace-document .hud-shell:not(.ant-card),
+.workspace-document .hud-shell,
 .workspace-document .hud-panel,
 .workspace-document .hud-step-card,
 .workspace-document .hud-stat-card {
-    background: #2e2a25 !important;
+    border-radius: 10px !important;
     box-shadow: none !important;
     clip-path: none;
 }
 
 .workspace-document .ui-title-tight {
+    color: var(--workspace-ink) !important;
     font-weight: 400 !important;
+}
+
+.workspace-document :is(.ui-copy-muted, .ui-kicker) {
+    color: var(--workspace-muted) !important;
+}
+
+.workspace-document .hud-chip {
+    border-radius: 100px !important;
+    clip-path: none;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.workspace-document .hud-divider {
+    border-bottom: 1px solid var(--workspace-border);
+}
+
+.workspace-document .ui-icon-badge {
+    border: 0;
+    border-radius: 7px;
+    background: var(--workspace-accent-wash);
+    color: var(--workspace-accent);
+    box-shadow: none;
+}
+
+.workspace-document .ui-icon-badge-cyan {
+    background: var(--workspace-green-wash);
+    color: var(--workspace-green);
 }
 
 @media (max-width: 1120px) {

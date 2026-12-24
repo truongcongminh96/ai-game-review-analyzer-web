@@ -1,4 +1,4 @@
-import {ConfigProvider, theme} from 'antd';
+import {ConfigProvider} from 'antd';
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import EmptyBlock from '../components/common/EmptyBlock';
 import ErrorBlock from '../components/common/ErrorBlock';
@@ -132,11 +132,9 @@ function App() {
                             </>
                         ) : (
                             <Suspense fallback={<LoadingBlock />}>
-                                <ConfigProvider theme={{algorithm: theme.darkAlgorithm, token: {colorPrimary: '#d68a61', colorText: '#f5eee3', colorTextSecondary: '#c3b7a8', colorBgContainer: '#282520'}}}>
-                                    <div className="workspace-document">
-                                        {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
-                                    </div>
-                                </ConfigProvider>
+                                <div className="workspace-document">
+                                    {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
+                                </div>
                             </Suspense>
                         )}
                     </main>

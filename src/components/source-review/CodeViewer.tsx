@@ -12,21 +12,21 @@ type CodeViewerProps = {
 };
 
 const editorTheme = {
-    shell: '#181818',
-    panel: '#252526',
-    tab: '#2d2d30',
-    editor: '#1e1e1e',
-    border: '#2d2d30',
-    text: '#d4d4d4',
-    muted: '#858585',
-    status: '#007acc',
-    keyword: '#569cd6',
-    string: '#ce9178',
-    comment: '#6a9955',
-    number: '#b5cea8',
-    function: '#dcdcaa',
-    type: '#4ec9b0',
-    constant: '#4fc1ff',
+    shell: 'var(--workspace-wash)',
+    panel: 'var(--workspace-wash)',
+    tab: 'var(--workspace-paper)',
+    editor: 'var(--workspace-surface)',
+    border: 'var(--workspace-border)',
+    text: 'var(--workspace-ink)',
+    muted: 'var(--workspace-muted)',
+    status: 'var(--workspace-wash)',
+    keyword: '#714b79',
+    string: '#98402d',
+    comment: '#54694a',
+    number: '#725026',
+    function: '#365c76',
+    type: '#30655a',
+    constant: '#365c76',
 };
 
 const sectionMap = new Map(sourceSections.map((section) => [section.key, section]));
@@ -112,8 +112,8 @@ const sqlKeywords = new Set([
 const constants = new Set(['true', 'false', 'nil', 'null']);
 
 const languageAccent: Record<SourceFileItem['language'], string> = {
-    go: '#00add8',
-    sql: '#f5b544',
+    go: '#30655a',
+    sql: '#855a27',
 };
 
 function getKeywords(language: SourceFileItem['language']) {
@@ -248,9 +248,9 @@ function InfoPill({children}: { children: ReactNode }) {
                 margin: 0,
                 borderRadius: 999,
                 padding: '4px 10px',
-                border: '1px solid rgba(148,163,184,0.14)',
-                background: 'rgba(30,41,59,0.70)',
-                color: '#cbd5e1',
+                border: '1px solid var(--workspace-border)',
+                background: 'var(--workspace-wash)',
+                color: 'var(--workspace-muted)',
             }}
         >
             {children}
@@ -297,9 +297,9 @@ function CodeViewer({file}: CodeViewerProps) {
                         style={{
                             padding: '6px 12px',
                             borderRadius: 8,
-                            border: '1px solid rgba(148,163,184,0.2)',
+                            border: '1px solid var(--workspace-border)',
                             fontSize: 13,
-                            color: '#67e8f9',
+                            color: 'var(--workspace-green)',
                             textDecoration: 'none',
                             whiteSpace: 'nowrap',
                         }}
@@ -309,8 +309,8 @@ function CodeViewer({file}: CodeViewerProps) {
                 </div>
             }
             style={{
-                background: 'rgba(15,23,42,0.72)',
-                border: '1px solid rgba(148,163,184,0.12)',
+                background: 'var(--workspace-surface)',
+                border: '1px solid var(--workspace-border)',
                 borderRadius: 20,
                 minHeight: 520,
             }}
@@ -322,13 +322,13 @@ function CodeViewer({file}: CodeViewerProps) {
             <Space orientation="vertical" size={14} style={{width: '100%'}}>
                 <div>
                     <div className="hud-divider">
-                        <Text style={{color: '#67e8f9', fontSize: 13}}>{file.path}</Text>
+                        <Text style={{color: 'var(--workspace-green)', fontSize: 13}}>{file.path}</Text>
 
-                        <Title className="ui-title-tight" level={4} style={{color: '#f8fafc', margin: '8px 0 6px'}}>
+                        <Title className="ui-title-tight" level={4} style={{color: 'var(--workspace-ink)', margin: '8px 0 6px'}}>
                             {file.title}
                         </Title>
 
-                        <Paragraph className="ui-copy-muted" style={{color: '#94a3b8', marginBottom: 0}}>
+                        <Paragraph className="ui-copy-muted" style={{color: 'var(--workspace-muted)', marginBottom: 0}}>
                             {file.description}
                         </Paragraph>
                     </div>
@@ -340,9 +340,9 @@ function CodeViewer({file}: CodeViewerProps) {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '4px 10px',
-                                border: '1px solid rgba(34,211,238,0.20)',
-                                background: 'rgba(34,211,238,0.10)',
-                                color: '#67e8f9',
+                                border: '1px solid rgba(59,102,83,0.20)',
+                                background: 'rgba(59,102,83,0.10)',
+                                color: 'var(--workspace-green)',
                             }}
                         >
                             VS Code inspired view
@@ -354,9 +354,9 @@ function CodeViewer({file}: CodeViewerProps) {
                                 margin: 0,
                                 borderRadius: 999,
                                 padding: '4px 10px',
-                                border: '1px solid rgba(168,85,247,0.20)',
-                                background: 'rgba(168,85,247,0.10)',
-                                color: '#d8b4fe',
+                                border: '1px solid rgba(108,77,113,0.20)',
+                                background: 'rgba(108,77,113,0.10)',
+                                color: '#6b4d71',
                             }}
                         >
                             {section?.title ?? 'Backend Layer'}
@@ -388,7 +388,7 @@ function CodeViewer({file}: CodeViewerProps) {
                     className="hud-panel hud-angled-panel"
                     style={{
                         borderRadius: 18,
-                        border: '1px solid rgba(148,163,184,0.12)',
+                        border: '1px solid var(--workspace-border)',
                         background: editorTheme.shell,
                         overflow: 'hidden',
                         boxShadow: '0 28px 60px rgba(2,6,23,0.36)',
@@ -423,7 +423,7 @@ function CodeViewer({file}: CodeViewerProps) {
 
                         <Text
                             style={{
-                                color: '#c7c7c7',
+                                color: 'var(--workspace-muted)',
                                 fontSize: 12,
                                 fontFamily: '"JetBrains Mono", "Fira Code", ui-monospace, monospace',
                             }}
@@ -458,7 +458,7 @@ function CodeViewer({file}: CodeViewerProps) {
                                 borderTopLeftRadius: 10,
                                 borderTopRightRadius: 10,
                                 borderTop: `2px solid ${accent}`,
-                                color: '#f3f4f6',
+                                color: 'var(--workspace-ink)',
                                 minWidth: screens.md ? 280 : undefined,
                             }}
                         >
@@ -475,7 +475,7 @@ function CodeViewer({file}: CodeViewerProps) {
 
                             <Text
                                 style={{
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                     fontSize: 13,
                                     fontWeight: 600,
                                     fontFamily: '"JetBrains Mono", "Fira Code", ui-monospace, monospace',
@@ -510,13 +510,13 @@ function CodeViewer({file}: CodeViewerProps) {
                             justifyContent: 'space-between',
                             gap: 12,
                             padding: '10px 16px',
-                            background: '#1b1b1c',
+                            background: 'var(--workspace-wash)',
                             borderBottom: `1px solid ${editorTheme.border}`,
                         }}
                     >
                         <Text
                             style={{
-                                color: '#9cdcfe',
+                                color: 'var(--workspace-accent)',
                                 fontSize: 12,
                                 fontFamily: '"JetBrains Mono", "Fira Code", ui-monospace, monospace',
                             }}
@@ -569,7 +569,7 @@ function CodeViewer({file}: CodeViewerProps) {
                                             borderLeft: index % 5 === 0 ? `2px solid ${accent}10` : '2px solid transparent',
                                             background:
                                                 index === 0
-                                                    ? 'linear-gradient(90deg, rgba(255,255,255,0.02), transparent 55%)'
+                                                    ? 'var(--workspace-wash)'
                                                     : 'transparent',
                                         }}
                                     >
@@ -604,7 +604,7 @@ function CodeViewer({file}: CodeViewerProps) {
                                 style={{
                                     width: 92,
                                     borderLeft: `1px solid ${editorTheme.border}`,
-                                    background: '#1b1b1c',
+                                    background: 'var(--workspace-wash)',
                                     padding: '14px 10px',
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -624,21 +624,21 @@ function CodeViewer({file}: CodeViewerProps) {
                             gap: 12,
                             padding: '8px 12px',
                             background: editorTheme.status,
-                            color: '#f8fafc',
+                            color: 'var(--workspace-ink)',
                             fontSize: 12,
                         }}
                     >
                         <Space size={12} wrap>
-                            <Text style={{color: '#f8fafc', fontSize: 12}}>main</Text>
-                            <Text style={{color: '#f8fafc', fontSize: 12}}>{file.language.toUpperCase()}</Text>
-                            <Text style={{color: '#f8fafc', fontSize: 12}}>UTF-8</Text>
+                            <Text style={{color: 'var(--workspace-ink)', fontSize: 12}}>main</Text>
+                            <Text style={{color: 'var(--workspace-ink)', fontSize: 12}}>{file.language.toUpperCase()}</Text>
+                            <Text style={{color: 'var(--workspace-ink)', fontSize: 12}}>UTF-8</Text>
                         </Space>
 
                         <Space size={12} wrap>
-                            <Text style={{color: '#f8fafc', fontSize: 12}}>
+                            <Text style={{color: 'var(--workspace-ink)', fontSize: 12}}>
                                 {section?.badge ?? 'Layer'}
                             </Text>
-                            <Text style={{color: '#f8fafc', fontSize: 12}}>
+                            <Text style={{color: 'var(--workspace-ink)', fontSize: 12}}>
                                 Ln {codeLines.length}
                             </Text>
                         </Space>

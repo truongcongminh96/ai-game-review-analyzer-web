@@ -36,24 +36,22 @@ type ProjectCardProps = {
 
 const storyFlowSteps = ['Problem', 'Research', 'Idea', 'Build', 'Test', 'Impact'];
 
-const journeyCardBackground =
-    'radial-gradient(circle at top left, rgba(255,90,54,0.14), transparent 24%), radial-gradient(circle at bottom right, rgba(94,231,255,0.10), transparent 28%), linear-gradient(135deg, rgba(7,11,19,0.96), rgba(13,19,31,0.92))';
-const journeyPanelBackground =
-    'linear-gradient(180deg, rgba(8,12,19,0.94), rgba(14,20,31,0.86))';
-const journeyPanelSoft = 'rgba(255,255,255,0.03)';
-const journeyPanelStronger = 'rgba(5,7,13,0.54)';
-const journeyBorder = '1px solid rgba(255,255,255,0.08)';
-const journeySubtleBorder = '1px solid rgba(255,255,255,0.10)';
-const journeyText = '#f8fafc';
-const journeyTextBody = '#dbe3ef';
-const journeyTextMuted = '#9fb0c2';
-const journeyTextDim = '#7f92ab';
-const accentEmber = '#ff5a36';
-const accentHot = '#ff7a18';
-const accentCyan = '#5ee7ff';
-const accentEmberSoft = 'rgba(255,90,54,0.12)';
-const accentCyanSoft = 'rgba(94,231,255,0.10)';
-const accentHotSoft = 'rgba(255,122,24,0.12)';
+const journeyCardBackground = 'var(--workspace-surface)';
+const journeyPanelBackground = 'var(--workspace-surface)';
+const journeyPanelSoft = 'var(--workspace-wash)';
+const journeyPanelStronger = 'var(--workspace-wash)';
+const journeyBorder = '1px solid var(--workspace-border)';
+const journeySubtleBorder = '1px solid var(--workspace-border)';
+const journeyText = 'var(--workspace-ink)';
+const journeyTextBody = 'var(--workspace-ink)';
+const journeyTextMuted = 'var(--workspace-muted)';
+const journeyTextDim = 'var(--workspace-muted)';
+const accentEmber = '#a3422f';
+const accentHot = '#855a27';
+const accentCyan = '#3b6653';
+const accentEmberSoft = 'rgba(163,66,47,0.12)';
+const accentCyanSoft = 'rgba(59,102,83,0.10)';
+const accentHotSoft = 'rgba(133,90,39,0.12)';
 
 function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
     const keyTools = Array.from(new Set(course.toolGroups.flatMap((group) => group.tools))).slice(
@@ -98,8 +96,8 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             padding: '12px 14px',
                                             borderRadius: 20,
                                             background: accentEmberSoft,
-                                            border: '1px solid rgba(255,90,54,0.18)',
-                                            boxShadow: '0 12px 24px rgba(255,90,54,0.14)',
+                                            border: '1px solid rgba(163,66,47,0.18)',
+                                            boxShadow: '0 12px 24px rgba(163,66,47,0.14)',
                                         }}
                                     >
                                         <div
@@ -108,12 +106,12 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                                 height: 12,
                                                 borderRadius: 999,
                                                 background: accentEmber,
-                                                boxShadow: '0 0 18px rgba(255,90,54,0.32)',
+                                                boxShadow: '0 0 18px rgba(163,66,47,0.32)',
                                             }}
                                         />
                                         <div
                                             style={{
-                                                color: '#ffd7c9',
+                                                color: 'var(--workspace-accent)',
                                                 fontSize: 18,
                                                 fontWeight: 800,
                                                 lineHeight: 1,
@@ -127,7 +125,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                     <div
                                         style={{
                                             marginTop: 14,
-                                            color: '#fdba74',
+                                            color: '#855a27',
                                             fontSize: 12,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.18em',
@@ -211,7 +209,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                                 borderRadius: 999,
                                                 marginTop: 8,
                                                 background: accentEmber,
-                                                boxShadow: '0 0 16px rgba(255,90,54,0.24)',
+                                                boxShadow: '0 0 16px rgba(163,66,47,0.24)',
                                                 flexShrink: 0,
                                             }}
                                         />
@@ -238,9 +236,9 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '7px 14px',
-                                            border: '1px solid rgba(255,90,54,0.20)',
+                                            border: '1px solid rgba(163,66,47,0.20)',
                                             background: accentEmberSoft,
-                                            color: '#ffd7c9',
+                                            color: 'var(--workspace-accent)',
                                             fontWeight: 700,
                                             fontSize: 14,
                                         }}
@@ -260,14 +258,14 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                         borderRadius: 18,
                                         paddingInline: 28,
                                         background:
-                                            'linear-gradient(135deg, rgba(255,90,54,1), rgba(255,122,24,0.94) 58%, rgba(94,231,255,0.78))',
-                                        border: '1px solid rgba(255,90,54,0.28)',
+                                            'var(--workspace-accent)',
+                                        border: '1px solid rgba(163,66,47,0.28)',
                                         fontWeight: 700,
                                         fontSize: 18,
                                         letterSpacing: '0.04em',
                                         textTransform: 'uppercase',
                                         boxShadow:
-                                            '0 18px 34px rgba(255,90,54,0.28), inset 0 1px 0 rgba(255,255,255,0.14)',
+                                            '0 18px 34px rgba(163,66,47,0.28), inset 0 1px 0 rgba(255,255,255,0.14)',
                                     }}
                                 >
                                     {notesOpen ? 'Hide Notes' : 'Review Notes'}
@@ -291,7 +289,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             height: 10,
                                             borderRadius: 999,
                                             background: accentCyan,
-                                            boxShadow: '0 0 14px rgba(94,231,255,0.26)',
+                                            boxShadow: '0 0 14px rgba(59,102,83,0.26)',
                                         }}
                                     />
                                     <div
@@ -316,7 +314,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                     borderRadius: 26,
                                     padding: 24,
                                     background:
-                                        'linear-gradient(180deg, rgba(10,14,22,0.96), rgba(16,22,34,0.94))',
+                                        'var(--workspace-surface)',
                                     border: journeyBorder,
                                     boxShadow: '0 20px 44px rgba(0,0,0,0.26)',
                                 }}
@@ -336,7 +334,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                 <div
                                     style={{
                                         marginTop: 12,
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontSize: 54,
                                         fontWeight: 800,
                                         lineHeight: 1,
@@ -386,7 +384,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             style={{
                                                 padding: '14px 14px',
                                                 borderRadius: 18,
-                                                background: 'rgba(255,255,255,0.04)',
+                                                background: 'var(--workspace-wash)',
                                                 border: journeySubtleBorder,
                                             }}
                                         >
@@ -403,7 +401,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             </div>
                                             <div
                                                 style={{
-                                                    color: '#f8fafc',
+                                                    color: 'var(--workspace-ink)',
                                                     fontSize: 18,
                                                     fontWeight: 700,
                                                     lineHeight: 1.3,
@@ -447,7 +445,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             style={{
                                                 padding: '10px 12px',
                                                 borderRadius: 14,
-                                                background: 'rgba(255,255,255,0.04)',
+                                                background: 'var(--workspace-wash)',
                                                 border: journeySubtleBorder,
                                                 color: journeyTextBody,
                                                 fontSize: 14,
@@ -482,7 +480,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                             padding: '24px 24px',
                             borderRadius: 26,
                             background:
-                                'linear-gradient(180deg, rgba(10,14,22,0.96), rgba(16,22,34,0.94))',
+                                'var(--workspace-surface)',
                             border: journeyBorder,
                             boxShadow: '0 22px 48px rgba(0,0,0,0.26)',
                         }}
@@ -500,7 +498,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                             <div>
                                 <div
                                     style={{
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontSize: 22,
                                         fontWeight: 800,
                                         letterSpacing: '-0.03em',
@@ -511,7 +509,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                 <div
                                     style={{
                                         marginTop: 6,
-                                        color: '#94a3b8',
+                                        color: 'var(--workspace-muted)',
                                         fontSize: 14,
                                     }}
                                 >
@@ -524,8 +522,8 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                     padding: '8px 12px',
                                     borderRadius: 999,
                                     background: accentEmberSoft,
-                                    border: '1px solid rgba(255,90,54,0.18)',
-                                    color: '#ffd7c9',
+                                    border: '1px solid rgba(163,66,47,0.18)',
+                                    color: 'var(--workspace-accent)',
                                     fontSize: 13,
                                     fontWeight: 700,
                                 }}
@@ -543,7 +541,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                             height: '100%',
                                             padding: '18px 18px',
                                             borderRadius: 20,
-                                            background: 'rgba(255,255,255,0.04)',
+                                            background: 'var(--workspace-wash)',
                                             border: journeySubtleBorder,
                                         }}
                                     >
@@ -561,7 +559,7 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                                         </div>
                                         <div
                                             style={{
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 fontSize: 17,
                                                 lineHeight: 1.7,
                                                 fontWeight: 600,
@@ -644,7 +642,7 @@ function ResearchWorkspace({
                                 y: -3,
                                 scale: 1.01,
                                 boxShadow: active
-                                    ? '0 24px 48px rgba(255,90,54,0.18)'
+                                    ? '0 24px 48px rgba(163,66,47,0.18)'
                                     : '0 18px 36px rgba(0,0,0,0.22)',
                             }}
                             whileTap={{scale: 0.985}}
@@ -656,20 +654,20 @@ function ResearchWorkspace({
                                 cursor: 'pointer',
                                 appearance: 'none',
                                 background: active
-                                    ? 'linear-gradient(135deg, rgba(255,90,54,0.24), rgba(255,122,24,0.18), rgba(94,231,255,0.12))'
+                                    ? 'var(--workspace-accent-wash)'
                                     : journeyPanelBackground,
                                 border: active
-                                    ? '1px solid rgba(255,90,54,0.24)'
+                                    ? '1px solid rgba(163,66,47,0.24)'
                                     : journeyBorder,
                                 boxShadow: active
-                                    ? '0 18px 42px rgba(255,90,54,0.16)'
+                                    ? '0 18px 42px rgba(163,66,47,0.16)'
                                     : '0 14px 32px rgba(0,0,0,0.18)',
                                 transition: 'all 0.2s ease',
                             }}
                         >
                             <div
                                 style={{
-                                    color: active ? '#ffd7c9' : journeyTextMuted,
+                                    color: active ? 'var(--workspace-accent)' : journeyTextMuted,
                                     fontSize: 11,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.16em',
@@ -681,7 +679,7 @@ function ResearchWorkspace({
                             </div>
                             <div
                                 style={{
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                     fontSize: 20,
                                     fontWeight: 800,
                                     lineHeight: 1.25,
@@ -692,7 +690,7 @@ function ResearchWorkspace({
                             </div>
                             <div
                                 style={{
-                                    color: '#cbd5e1',
+                                    color: 'var(--workspace-muted)',
                                     fontSize: 14,
                                     lineHeight: 1.7,
                                 }}
@@ -709,7 +707,7 @@ function ResearchWorkspace({
                 style={{
                     borderRadius: 28,
                     background:
-                        'radial-gradient(circle at top right, rgba(94,231,255,0.10), transparent 24%), radial-gradient(circle at top left, rgba(255,90,54,0.12), transparent 22%), linear-gradient(180deg, rgba(8,12,19,0.94), rgba(15,22,33,0.98))',
+                        'var(--workspace-surface)',
                     border: journeyBorder,
                     boxShadow: '0 24px 64px rgba(0,0,0,0.30)',
                 }}
@@ -734,13 +732,13 @@ function ResearchWorkspace({
                                 >
                                     Active research
                                 </div>
-                                <Title level={3} style={{margin: 0, color: '#f8fafc'}}>
+                                <Title level={3} style={{margin: 0, color: 'var(--workspace-ink)'}}>
                                     {activeTrack.title}
                                 </Title>
                                 <Paragraph
                                     style={{
                                         margin: '12px 0 0',
-                                        color: '#cbd5e1',
+                                        color: 'var(--workspace-muted)',
                                         fontSize: 15,
                                         lineHeight: 1.85,
                                     }}
@@ -758,9 +756,9 @@ function ResearchWorkspace({
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '6px 12px',
-                                            border: '1px solid rgba(255,90,54,0.18)',
+                                            border: '1px solid rgba(163,66,47,0.18)',
                                             background: accentEmberSoft,
-                                            color: '#ffd7c9',
+                                            color: 'var(--workspace-accent)',
                                             fontWeight: 700,
                                         }}
                                     >
@@ -781,7 +779,7 @@ function ResearchWorkspace({
                             >
                                 <div
                                     style={{
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontSize: 13,
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.16em',
@@ -799,7 +797,7 @@ function ResearchWorkspace({
                                             style={{
                                                 padding: '8px 12px',
                                                 borderRadius: 14,
-                                                background: 'rgba(255,255,255,0.04)',
+                                                background: 'var(--workspace-wash)',
                                                 border: journeySubtleBorder,
                                                 color: journeyTextBody,
                                                 fontSize: 13,
@@ -824,8 +822,8 @@ function ResearchWorkspace({
                                         height: 46,
                                         paddingInline: 18,
                                         background:
-                                            'linear-gradient(135deg, rgba(255,90,54,0.98), rgba(255,122,24,0.94) 58%, rgba(94,231,255,0.74))',
-                                        border: '1px solid rgba(255,90,54,0.24)',
+                                            'var(--workspace-accent)',
+                                        border: '1px solid rgba(163,66,47,0.24)',
                                         fontWeight: 700,
                                         letterSpacing: '0.04em',
                                         textTransform: 'uppercase',
@@ -843,7 +841,7 @@ function ResearchWorkspace({
                                         paddingInline: 18,
                                         background: journeyPanelStronger,
                                         border: journeyBorder,
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontWeight: 700,
                                     }}
                                 >
@@ -865,7 +863,7 @@ function ResearchWorkspace({
                                         style={{
                                             display: 'block',
                                             marginBottom: 14,
-                                            color: '#f8fafc',
+                                            color: 'var(--workspace-ink)',
                                             fontSize: 13,
                                             fontWeight: 700,
                                             textTransform: 'uppercase',
@@ -898,7 +896,7 @@ function ResearchWorkspace({
                                                 >
                                                     {item.label}
                                                 </Text>
-                                                <Text style={{color: '#e2e8f0', lineHeight: 1.7}}>
+                                                <Text style={{color: 'var(--workspace-ink)', lineHeight: 1.7}}>
                                                     {item.value}
                                                 </Text>
                                             </div>
@@ -914,13 +912,13 @@ function ResearchWorkspace({
                                         padding: '18px 20px',
                                         borderRadius: 22,
                                         background:
-                                            'linear-gradient(180deg, rgba(255,90,54,0.16), rgba(10,14,22,0.52))',
-                                        border: '1px solid rgba(255,90,54,0.18)',
+                                            'var(--workspace-accent-wash)',
+                                        border: '1px solid rgba(163,66,47,0.18)',
                                     }}
                                 >
                                     <div
                                         style={{
-                                            color: '#ffd7c9',
+                                            color: 'var(--workspace-accent)',
                                             fontSize: 13,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.14em',
@@ -941,8 +939,8 @@ function ResearchWorkspace({
                                                     gap: 12,
                                                     padding: '12px 14px',
                                                     borderRadius: 16,
-                                                    background: 'rgba(255,255,255,0.04)',
-                                                    border: '1px solid rgba(255,90,54,0.10)',
+                                                    background: 'var(--workspace-wash)',
+                                                    border: '1px solid rgba(163,66,47,0.10)',
                                                 }}
                                             >
                                                 <div
@@ -957,7 +955,7 @@ function ResearchWorkspace({
                                                 />
                                                 <div
                                                     style={{
-                                                        color: '#ffe2d8',
+                                                        color: 'var(--workspace-accent)',
                                                         lineHeight: 1.75,
                                                     }}
                                                 >
@@ -981,7 +979,7 @@ function ResearchWorkspace({
                                 >
                                     <div
                                         style={{
-                                            color: '#f8fafc',
+                                            color: 'var(--workspace-ink)',
                                             fontSize: 13,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.14em',
@@ -1003,7 +1001,7 @@ function ResearchWorkspace({
                                             style={{
                                                 display: 'grid',
                                                 gridTemplateColumns: '1fr 1fr',
-                                                background: 'rgba(255,255,255,0.04)',
+                                                background: 'var(--workspace-wash)',
                                             }}
                                         >
                                             {['Segment', 'Who pays'].map((header) => (
@@ -1036,7 +1034,7 @@ function ResearchWorkspace({
                                                 <div
                                                     style={{
                                                         padding: '14px 14px',
-                                                        color: '#f8fafc',
+                                                        color: 'var(--workspace-ink)',
                                                         fontWeight: 700,
                                                     }}
                                                 >
@@ -1045,7 +1043,7 @@ function ResearchWorkspace({
                                                 <div
                                                     style={{
                                                         padding: '14px 14px',
-                                                        color: '#cbd5e1',
+                                                        color: 'var(--workspace-muted)',
                                                         fontWeight: 600,
                                                     }}
                                                 >
@@ -1064,13 +1062,13 @@ function ResearchWorkspace({
                                         padding: '18px 20px',
                                         borderRadius: 22,
                                         background:
-                                            'linear-gradient(180deg, rgba(94,231,255,0.12), rgba(10,14,22,0.42))',
-                                        border: '1px solid rgba(94,231,255,0.16)',
+                                            'var(--workspace-green-wash)',
+                                        border: '1px solid rgba(59,102,83,0.16)',
                                     }}
                                 >
                                     <div
                                         style={{
-                                            color: '#d6f9ff',
+                                            color: 'var(--workspace-green)',
                                             fontSize: 13,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.14em',
@@ -1088,9 +1086,9 @@ function ResearchWorkspace({
                                                 style={{
                                                     padding: '12px 14px',
                                                     borderRadius: 16,
-                                                    background: 'rgba(255,255,255,0.04)',
-                                                    border: '1px solid rgba(94,231,255,0.10)',
-                                                    color: '#e6fbff',
+                                                    background: 'var(--workspace-wash)',
+                                                    border: '1px solid rgba(59,102,83,0.10)',
+                                                    color: 'var(--workspace-green)',
                                                     lineHeight: 1.75,
                                                     fontWeight: 600,
                                                 }}
@@ -1109,13 +1107,13 @@ function ResearchWorkspace({
                                         padding: '18px 20px',
                                         borderRadius: 22,
                                         background:
-                                            'linear-gradient(180deg, rgba(255,122,24,0.14), rgba(10,14,22,0.42))',
-                                        border: '1px solid rgba(255,122,24,0.16)',
+                                            'var(--workspace-amber-wash)',
+                                        border: '1px solid rgba(133,90,39,0.16)',
                                     }}
                                 >
                                     <div
                                         style={{
-                                            color: '#fed7aa',
+                                            color: 'var(--workspace-amber)',
                                             fontSize: 13,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.14em',
@@ -1133,8 +1131,8 @@ function ResearchWorkspace({
                                                 style={{
                                                     padding: '14px 14px',
                                                     borderRadius: 16,
-                                                    background: 'rgba(255,255,255,0.04)',
-                                                    border: '1px solid rgba(255,122,24,0.10)',
+                                                    background: 'var(--workspace-wash)',
+                                                    border: '1px solid rgba(133,90,39,0.10)',
                                                 }}
                                             >
                                                 <div
@@ -1148,7 +1146,7 @@ function ResearchWorkspace({
                                                 </div>
                                                 <div
                                                     style={{
-                                                        color: '#ffe7c2',
+                                                        color: 'var(--workspace-amber)',
                                                         lineHeight: 1.75,
                                                     }}
                                                 >
@@ -1186,7 +1184,7 @@ function ResearchWorkspace({
                                     <div>
                                         <div
                                             style={{
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 fontSize: 16,
                                                 fontWeight: 800,
                                             }}
@@ -1211,8 +1209,8 @@ function ResearchWorkspace({
                                                 padding: '8px 12px',
                                                 borderRadius: 999,
                                                 background: accentCyanSoft,
-                                                border: '1px solid rgba(94,231,255,0.16)',
-                                                color: '#d6f9ff',
+                                                border: '1px solid rgba(59,102,83,0.16)',
+                                                color: 'var(--workspace-green)',
                                                 fontSize: 12,
                                                 fontWeight: 700,
                                             }}
@@ -1234,7 +1232,7 @@ function ResearchWorkspace({
                                 >
                                     <div
                                         style={{
-                                            color: '#f8fafc',
+                                            color: 'var(--workspace-ink)',
                                             fontSize: 12,
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.14em',
@@ -1280,7 +1278,7 @@ function ResearchWorkspace({
                                                 borderRadius: 14,
                                                 background: journeyPanelBackground,
                                                 border: journeyBorder,
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 fontWeight: 700,
                                             }}
                                         >
@@ -1293,7 +1291,7 @@ function ResearchWorkspace({
                                                 borderRadius: 14,
                                                 background: journeyPanelBackground,
                                                 border: journeyBorder,
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 fontWeight: 700,
                                             }}
                                         >
@@ -1341,7 +1339,7 @@ function ResearchWorkspace({
                             >
                                 <div
                                     style={{
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontSize: 13,
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.14em',
@@ -1384,7 +1382,7 @@ function ResearchWorkspace({
                                             </div>
                                             <div
                                                 style={{
-                                                    color: '#e2e8f0',
+                                                    color: 'var(--workspace-ink)',
                                                     fontWeight: 600,
                                                     lineHeight: 1.6,
                                                 }}
@@ -1405,7 +1403,7 @@ function ResearchWorkspace({
 
 function ProjectCard({project}: ProjectCardProps) {
     const [showEngineeringDetails, setShowEngineeringDetails] = useState(false);
-    const scenarioAccentColors = [accentEmber, accentCyan, accentHot, '#fdba74', '#fca5a5'];
+    const scenarioAccentColors = [accentEmber, accentCyan, accentHot, '#855a27', '#943d2c'];
 
     return (
         <motion.div
@@ -1417,7 +1415,7 @@ function ProjectCard({project}: ProjectCardProps) {
                 style={{
                     borderRadius: 28,
                     background:
-                        'radial-gradient(circle at top right, rgba(255,90,54,0.14), transparent 26%), radial-gradient(circle at bottom left, rgba(94,231,255,0.10), transparent 26%), linear-gradient(135deg, rgba(8,12,19,0.94), rgba(15,22,33,0.96))',
+                        'var(--workspace-surface)',
                     border: journeyBorder,
                     boxShadow: '0 24px 64px rgba(0,0,0,0.32)',
                 }}
@@ -1436,9 +1434,9 @@ function ProjectCard({project}: ProjectCardProps) {
                                     margin: 0,
                                     borderRadius: 999,
                                     padding: '6px 12px',
-                                    border: '1px solid rgba(255,90,54,0.20)',
+                                    border: '1px solid rgba(163,66,47,0.20)',
                                     background: accentEmberSoft,
-                                    color: '#ffd7c9',
+                                    color: 'var(--workspace-accent)',
                                     fontWeight: 600,
                                 }}
                             >
@@ -1449,7 +1447,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                 level={2}
                                 style={{
                                     margin: 0,
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                 }}
                             >
                                 {project.title}
@@ -1458,7 +1456,7 @@ function ProjectCard({project}: ProjectCardProps) {
                             <Paragraph
                                 style={{
                                     margin: 0,
-                                    color: '#cbd5e1',
+                                    color: 'var(--workspace-muted)',
                                     fontSize: 16,
                                     lineHeight: 1.85,
                                 }}
@@ -1475,9 +1473,9 @@ function ProjectCard({project}: ProjectCardProps) {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '6px 12px',
-                                            border: '1px solid rgba(94,231,255,0.18)',
+                                            border: '1px solid rgba(59,102,83,0.18)',
                                             background: accentCyanSoft,
-                                            color: '#d6f9ff',
+                                            color: 'var(--workspace-green)',
                                             fontWeight: 600,
                                         }}
                                     >
@@ -1498,7 +1496,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                 <Text
                                     style={{
                                         display: 'block',
-                                        color: '#94a3b8',
+                                        color: 'var(--workspace-muted)',
                                         fontSize: 12,
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.14em',
@@ -1531,7 +1529,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                                 >
                                                     {item.title}
                                                 </Text>
-                                                <Text style={{color: '#e2e8f0', lineHeight: 1.75}}>
+                                                <Text style={{color: 'var(--workspace-ink)', lineHeight: 1.75}}>
                                                     {item.detail}
                                                 </Text>
                                             </div>
@@ -1556,7 +1554,7 @@ function ProjectCard({project}: ProjectCardProps) {
                             <Text
                                 style={{
                                     display: 'block',
-                                    color: '#94a3b8',
+                                    color: 'var(--workspace-muted)',
                                     fontSize: 12,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.14em',
@@ -1569,7 +1567,7 @@ function ProjectCard({project}: ProjectCardProps) {
                             <Text
                                 style={{
                                     display: 'block',
-                                    color: '#f8fafc',
+                                    color: 'var(--workspace-ink)',
                                     fontSize: 34,
                                     fontWeight: 700,
                                     lineHeight: 1.1,
@@ -1582,7 +1580,7 @@ function ProjectCard({project}: ProjectCardProps) {
                             <Text
                                 style={{
                                     display: 'block',
-                                    color: '#94a3b8',
+                                    color: 'var(--workspace-muted)',
                                     fontSize: 12,
                                     textTransform: 'uppercase',
                                     letterSpacing: '0.14em',
@@ -1616,7 +1614,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                                 flexShrink: 0,
                                             }}
                                         />
-                                        <Text style={{color: '#e2e8f0', lineHeight: 1.7}}>
+                                        <Text style={{color: 'var(--workspace-ink)', lineHeight: 1.7}}>
                                             {learning}
                                         </Text>
                                     </div>
@@ -1633,14 +1631,14 @@ function ProjectCard({project}: ProjectCardProps) {
                     padding: '20px 20px',
                     borderRadius: 22,
                     background:
-                        'linear-gradient(135deg, rgba(10,14,22,0.92), rgba(16,22,34,0.88))',
+                        'var(--workspace-surface)',
                     border: journeyBorder,
                 }}
             >
                 <Text
                     style={{
                         display: 'block',
-                        color: '#94a3b8',
+                        color: 'var(--workspace-muted)',
                         fontSize: 12,
                         textTransform: 'uppercase',
                         letterSpacing: '0.14em',
@@ -1653,7 +1651,7 @@ function ProjectCard({project}: ProjectCardProps) {
                 <Text
                     style={{
                         display: 'block',
-                        color: '#cbd5e1',
+                        color: 'var(--workspace-muted)',
                         lineHeight: 1.75,
                         marginBottom: 16,
                     }}
@@ -1700,7 +1698,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                             padding: '16px 16px',
                                             borderRadius: 20,
                                             background:
-                                                'linear-gradient(180deg, rgba(255,255,255,0.04), rgba(5,7,13,0.34))',
+                                                'var(--workspace-wash)',
                                             border: `1px solid ${accentColor}22`,
                                             boxShadow: `0 16px 34px ${accentColor}12`,
                                         }}
@@ -1734,7 +1732,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                             </div>
                                             <div
                                                 style={{
-                                                    color: '#94a3b8',
+                                                    color: 'var(--workspace-muted)',
                                                     fontSize: 11,
                                                     fontWeight: 800,
                                                     textTransform: 'uppercase',
@@ -1747,7 +1745,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                         <Text
                                             style={{
                                                 display: 'block',
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 lineHeight: 1.8,
                                                 fontWeight: 600,
                                             }}
@@ -1801,14 +1799,14 @@ function ProjectCard({project}: ProjectCardProps) {
                     padding: '20px 20px',
                     borderRadius: 22,
                     background:
-                        'linear-gradient(180deg, rgba(255,122,24,0.18), rgba(10,14,22,0.54))',
-                    border: '1px solid rgba(255,122,24,0.18)',
+                        'var(--workspace-amber-wash)',
+                    border: '1px solid rgba(133,90,39,0.18)',
                 }}
             >
                 <Text
                     style={{
                         display: 'block',
-                        color: '#fed7aa',
+                        color: 'var(--workspace-amber)',
                         fontSize: 12,
                         textTransform: 'uppercase',
                         letterSpacing: '0.14em',
@@ -1828,13 +1826,13 @@ function ProjectCard({project}: ProjectCardProps) {
                                     height: '100%',
                                     padding: '14px 14px',
                                     borderRadius: 18,
-                                    background: 'rgba(255,255,255,0.04)',
-                                    border: '1px solid rgba(255,122,24,0.10)',
+                                    background: 'var(--workspace-wash)',
+                                    border: '1px solid rgba(133,90,39,0.10)',
                                 }}
                             >
                                 <Text
                                     style={{
-                                        color: '#fef3c7',
+                                        color: 'var(--workspace-amber)',
                                         lineHeight: 1.75,
                                         fontWeight: 600,
                                     }}
@@ -1861,7 +1859,7 @@ function ProjectCard({project}: ProjectCardProps) {
                         paddingInline: 20,
                         background: journeyPanelBackground,
                         border: journeyBorder,
-                        color: '#f8fafc',
+                        color: 'var(--workspace-ink)',
                         fontWeight: 700,
                     }}
                 >
@@ -1879,14 +1877,14 @@ function ProjectCard({project}: ProjectCardProps) {
                         padding: '20px 20px',
                         borderRadius: 22,
                         background:
-                            'linear-gradient(180deg, rgba(8,12,19,0.96), rgba(15,22,33,0.98))',
+                            'var(--workspace-surface)',
                         border: journeyBorder,
                     }}
                 >
                     <Text
                         style={{
                             display: 'block',
-                            color: '#f8fafc',
+                            color: 'var(--workspace-ink)',
                             fontSize: 12,
                             textTransform: 'uppercase',
                             letterSpacing: '0.14em',
@@ -1905,7 +1903,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                         height: '100%',
                                         padding: '16px 16px',
                                         borderRadius: 18,
-                                        background: 'rgba(255,255,255,0.03)',
+                                        background: 'var(--workspace-wash)',
                                         border: journeySubtleBorder,
                                     }}
                                 >
@@ -1919,7 +1917,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                     >
                                         {detail.title}
                                     </Text>
-                                    <Text style={{color: '#e2e8f0', lineHeight: 1.8}}>
+                                    <Text style={{color: 'var(--workspace-ink)', lineHeight: 1.8}}>
                                         {detail.detail}
                                     </Text>
                                 </div>
@@ -1934,14 +1932,14 @@ function ProjectCard({project}: ProjectCardProps) {
                             padding: '18px 18px',
                             borderRadius: 20,
                             background:
-                                'linear-gradient(180deg, rgba(255,90,54,0.14), rgba(5,7,13,0.28))',
-                            border: '1px solid rgba(255,90,54,0.14)',
+                                'var(--workspace-accent-wash)',
+                            border: '1px solid rgba(163,66,47,0.14)',
                         }}
                     >
                         <Text
                             style={{
                                 display: 'block',
-                                color: '#ffd7c9',
+                                color: 'var(--workspace-accent)',
                                 fontSize: 12,
                                 textTransform: 'uppercase',
                                 letterSpacing: '0.14em',
@@ -1961,8 +1959,8 @@ function ProjectCard({project}: ProjectCardProps) {
                                             height: '100%',
                                             padding: '14px 14px',
                                             borderRadius: 18,
-                                            background: 'rgba(255,255,255,0.04)',
-                                            border: '1px solid rgba(255,90,54,0.10)',
+                                            background: 'var(--workspace-wash)',
+                                            border: '1px solid rgba(163,66,47,0.10)',
                                         }}
                                     >
                                         <Text
@@ -1975,7 +1973,7 @@ function ProjectCard({project}: ProjectCardProps) {
                                         >
                                             {item.option}
                                         </Text>
-                                        <Text style={{color: '#ffe2d8', lineHeight: 1.8}}>
+                                        <Text style={{color: 'var(--workspace-accent)', lineHeight: 1.8}}>
                                             {item.tradeoff}
                                         </Text>
                                     </div>
@@ -2004,7 +2002,7 @@ function LearningJourneyPage() {
                         borderRadius: 28,
                         overflow: 'hidden',
                         background:
-                            'radial-gradient(circle at top right, rgba(255,90,54,0.18), transparent 24%), radial-gradient(circle at 20% 20%, rgba(94,231,255,0.12), transparent 26%), linear-gradient(135deg, rgba(8,12,19,0.96), rgba(15,22,33,0.92))',
+                            'var(--workspace-surface)',
                         border: journeyBorder,
                         boxShadow: '0 28px 80px rgba(0,0,0,0.34)',
                     }}
@@ -2023,9 +2021,9 @@ function LearningJourneyPage() {
                                         margin: 0,
                                         borderRadius: 999,
                                         padding: '6px 12px',
-                                        border: '1px solid rgba(255,90,54,0.20)',
+                                        border: '1px solid rgba(163,66,47,0.20)',
                                         background: accentEmberSoft,
-                                        color: '#ffd7c9',
+                                        color: 'var(--workspace-accent)',
                                         fontWeight: 600,
                                     }}
                                 >
@@ -2043,7 +2041,7 @@ function LearningJourneyPage() {
                                             level={1}
                                             style={{
                                                 margin: 0,
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 lineHeight: 1.1,
                                                 letterSpacing: '-0.04em',
                                             }}
@@ -2057,7 +2055,7 @@ function LearningJourneyPage() {
                                     className="ui-copy-muted"
                                     style={{
                                         margin: 0,
-                                        color: '#cbd5e1',
+                                        color: 'var(--workspace-muted)',
                                         fontSize: 16,
                                         lineHeight: 1.9,
                                         maxWidth: 880,
@@ -2076,9 +2074,9 @@ function LearningJourneyPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '6px 12px',
-                                            border: '1px solid rgba(94,231,255,0.18)',
+                                            border: '1px solid rgba(59,102,83,0.18)',
                                             background: accentCyanSoft,
-                                            color: '#d6f9ff',
+                                            color: 'var(--workspace-green)',
                                         }}
                                     >
                                         AI Engineer
@@ -2089,9 +2087,9 @@ function LearningJourneyPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '6px 12px',
-                                            border: '1px solid rgba(255,122,24,0.18)',
+                                            border: '1px solid rgba(133,90,39,0.18)',
                                             background: accentHotSoft,
-                                            color: '#fed7aa',
+                                            color: 'var(--workspace-amber)',
                                         }}
                                     >
                                         Product Mindset
@@ -2102,9 +2100,9 @@ function LearningJourneyPage() {
                                             margin: 0,
                                             borderRadius: 999,
                                             padding: '6px 12px',
-                                            border: '1px solid rgba(255,90,54,0.18)',
+                                            border: '1px solid rgba(163,66,47,0.18)',
                                             background: accentEmberSoft,
-                                            color: '#ffd7c9',
+                                            color: 'var(--workspace-accent)',
                                         }}
                                     >
                                         Continuous Learning
@@ -2137,7 +2135,7 @@ function LearningJourneyPage() {
                                         <Text
                                             style={{
                                                 display: 'block',
-                                                color: '#94a3b8',
+                                                color: 'var(--workspace-muted)',
                                                 fontSize: 12,
                                                 textTransform: 'uppercase',
                                                 letterSpacing: '0.14em',
@@ -2148,7 +2146,7 @@ function LearningJourneyPage() {
                                         </Text>
                                         <Text
                                             style={{
-                                                color: '#f8fafc',
+                                                color: 'var(--workspace-ink)',
                                                 fontSize: item.label === 'Flagship impact' ? 24 : 36,
                                                 fontWeight: 700,
                                                 lineHeight: 1.1,
@@ -2186,7 +2184,7 @@ function LearningJourneyPage() {
                                 >
                                     1. Courses
                                 </Text>
-                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: '#f8fafc'}}>
+                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: 'var(--workspace-ink)'}}>
                                     Learning that feeds product judgment
                                 </Title>
                             </div>
@@ -2235,7 +2233,7 @@ function LearningJourneyPage() {
                                 >
                                     2. Research
                                 </Text>
-                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: '#f8fafc'}}>
+                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: 'var(--workspace-ink)'}}>
                                     Deep knowledge compressed for fast recall
                                 </Title>
                             </div>
@@ -2265,7 +2263,7 @@ function LearningJourneyPage() {
                         padding: '18px 18px',
                         borderRadius: 24,
                         background:
-                            'linear-gradient(135deg, rgba(10,14,22,0.92), rgba(16,22,34,0.84))',
+                            'var(--workspace-surface)',
                         border: journeyBorder,
                         boxShadow: '0 18px 42px rgba(0,0,0,0.24)',
                     }}
@@ -2300,8 +2298,8 @@ function LearningJourneyPage() {
                                 style={{
                                     padding: '14px 14px',
                                     borderRadius: 18,
-                                    background: 'rgba(255,255,255,0.03)',
-                                    border: '1px solid rgba(148,163,184,0.10)',
+                                    background: 'var(--workspace-wash)',
+                                    border: '1px solid var(--workspace-border)',
                                 }}
                                 whileHover={{y: -2, scale: 1.02}}
                                 transition={hoverLiftTransition}
@@ -2320,7 +2318,7 @@ function LearningJourneyPage() {
                                 </div>
                                 <div
                                     style={{
-                                        color: '#f8fafc',
+                                        color: 'var(--workspace-ink)',
                                         fontSize: 18,
                                         fontWeight: 700,
                                     }}
@@ -2368,7 +2366,7 @@ function LearningJourneyPage() {
                                 >
                                     3. Projects
                                 </Text>
-                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: '#f8fafc'}}>
+                                <Title className="ui-title-tight" level={2} style={{margin: 0, color: 'var(--workspace-ink)'}}>
                                     Applied knowledge in a real shipped artifact
                                 </Title>
                             </div>
