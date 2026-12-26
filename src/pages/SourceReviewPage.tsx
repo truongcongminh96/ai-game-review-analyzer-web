@@ -13,7 +13,6 @@ import {
     type SourceFileItem,
 } from '../data/sourceFiles.ts';
 import CodeViewer from '../components/source-review/CodeViewer';
-import HudOverlay from '../components/motion/HudOverlay';
 import RepoStructure from '../components/source-review/RepoStructure';
 import {fileToFlowStep} from '../data/flowMapping';
 
@@ -72,7 +71,6 @@ function SourceReviewPage() {
                     body: {padding: 28}
                 }}
             >
-                <HudOverlay scanDelay={0.18} />
                 <Space orientation="vertical" size={14} style={{width: '100%'}}>
                     <Tag
                         className="hud-chip"
@@ -242,7 +240,6 @@ function SourceReviewPage() {
                             body: {padding: 20},
                         }}
                     >
-                        <HudOverlay reticlePosition="bottom-left" scanDelay={0.52} />
                         <Space orientation="vertical" size={18} style={{width: '100%'}}>
                             <div className="hud-divider">
                                 <div className="ui-title-row">
@@ -419,7 +416,6 @@ function SourceReviewPage() {
                             body: {padding: 20}
                         }}
                     >
-                        <HudOverlay scanDelay={0.8} />
                         <Space orientation="vertical" size={16} style={{width: '100%'}}>
                             <Paragraph
                                 style={{

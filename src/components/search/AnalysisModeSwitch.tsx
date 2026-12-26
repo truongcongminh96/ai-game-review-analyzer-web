@@ -1,4 +1,3 @@
-import {ExperimentOutlined, ThunderboltOutlined} from '@ant-design/icons';
 import type {AnalysisMode} from '../../types/analyze';
 
 type AnalysisModeSwitchProps = {
@@ -7,8 +6,8 @@ type AnalysisModeSwitchProps = {
 };
 
 const options = [
-    {mode: 'standard', name: 'Standard', description: 'Sentiment, themes, and a summary', icon: ThunderboltOutlined},
-    {mode: 'advanced', name: 'Advanced', description: 'Adds review evidence and run history', icon: ExperimentOutlined},
+    {mode: 'standard', name: 'Standard', description: 'Sentiment, themes, and a summary'},
+    {mode: 'advanced', name: 'Advanced', description: 'Adds review evidence and run history'},
 ] as const;
 
 function AnalysisModeSwitch({value, onChange}: AnalysisModeSwitchProps) {
@@ -16,7 +15,7 @@ function AnalysisModeSwitch({value, onChange}: AnalysisModeSwitchProps) {
         <fieldset className="analysis-mode-field">
             <legend>Analysis mode</legend>
             <div className="analysis-modes">
-                {options.map(({mode, name, description, icon: Icon}) => (
+                {options.map(({mode, name, description}) => (
                     <label className="analysis-mode" key={mode}>
                         <input
                             type="radio"
@@ -25,7 +24,6 @@ function AnalysisModeSwitch({value, onChange}: AnalysisModeSwitchProps) {
                             checked={value === mode}
                             onChange={() => onChange(mode)}
                         />
-                        <Icon aria-hidden="true" />
                         <span>
                             <strong>{name}</strong>
                             <small>{description}</small>

@@ -1,7 +1,6 @@
 import {CodeOutlined} from '@ant-design/icons';
 import {Card, Grid, Space, Tag, Typography} from 'antd';
 import {type ReactNode} from 'react';
-import HudOverlay from '../motion/HudOverlay';
 import {sourceSections, type SourceFileItem} from '../../data/sourceFiles';
 
 const {Paragraph, Text, Title} = Typography;
@@ -318,7 +317,6 @@ function CodeViewer({file}: CodeViewerProps) {
                 body: {padding: 20},
             }}
         >
-            <HudOverlay reticlePosition="bottom-left" scanDelay={0.95} />
             <Space orientation="vertical" size={14} style={{width: '100%'}}>
                 <div>
                     <div className="hud-divider">

@@ -1,5 +1,5 @@
 import {ConfigProvider} from 'antd';
-import {lazy, Suspense, useEffect, useRef, useState} from 'react';
+import {lazy, Suspense, useRef, useState} from 'react';
 import EmptyBlock from '../components/common/EmptyBlock';
 import ErrorBlock from '../components/common/ErrorBlock';
 import LoadingBlock from '../components/common/LoadingBlock';
@@ -26,12 +26,13 @@ type AnalysisContext = {
 
 const workspaceTheme = {
     token: {
-        colorPrimary: '#a3422f',
-        colorText: '#272520',
-        colorTextSecondary: '#655e53',
-        colorBorder: '#d7cdbd',
-        colorBgContainer: '#fffcf6',
-        borderRadius: 7,
+        colorPrimary: '#151515',
+        colorText: '#151515',
+        colorTextSecondary: '#555555',
+        colorBorder: '#555555',
+        colorBgContainer: '#ffffff',
+        borderRadius: 0,
+        controlHeightLG: 44,
         fontFamily: 'var(--workspace-ui)',
     },
 };
@@ -41,7 +42,6 @@ function App() {
     const [limit, setLimit] = useState(DEFAULT_REVIEW_LIMIT);
     const [analysisMode, setAnalysisMode] = useState<AnalysisMode>(env.defaultAnalysisMode);
     const [analysisContext, setAnalysisContext] = useState<AnalysisContext | null>(null);
-    const reportRef = useRef<HTMLDivElement | null>(null);
     const scrollToReport = useRef(false);
     const {query, selectedGame, suggestions, handleQueryChange, handleSelect} = useGameSearch();
     const {result, loading, error, progress, runAnalysis} = useAnalyzeReviews();
@@ -63,82 +63,77 @@ function App() {
         }
     };
 
-    useEffect(() => {
-        if (!isHome || loading || !result || !scrollToReport.current) {
+    // Wait for the lazy report to mount so the loading placeholder doesn't limit scrolling.
+    const handleReportMount = (report: HTMLDivElement | null) => {
+        if (!report || !scrollToReport.current) {
             return;
         }
 
         scrollToReport.current = false;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        reportRef.current?.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
-    }, [isHome, loading, result, analysisContext]);
+        report.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
+    };
 
     return (
         <ConfigProvider theme={workspaceTheme}>
             <div className="review-workspace">
                 <AppHeader currentPage={currentPage} onNavigate={handleNavigate} />
 
-                <div className="workspace-main">
-                    <header className="workspace-topbar">
-                        <span>Steam Review Analyzer</span>
-                        <span className={`workspace-source workspace-source-${dataSourceMode}`}>
-                            {env.mockMode ? 'Demo data' : 'Live API'}
-                        </span>
-                    </header>
-
-                    <main className="workspace-content">
-                        {isHome ? (
-                            <>
-                                <AppHero />
-                                <div className="workspace-grid">
-                                    <SearchPanel
-                                        gameQuery={query}
-                                        gameOptions={suggestions}
-                                        limit={limit}
-                                        analysisMode={analysisMode}
-                                        loading={loading}
-                                        onGameChange={handleQueryChange}
-                                        onGameSelect={handleSelect}
-                                        onLimitChange={setLimit}
-                                        onAnalysisModeChange={setAnalysisMode}
-                                        onAnalyze={handleAnalyze}
+                <main className="workspace-content">
+                    {isHome ? (
+                        <>
+                            <AppHero />
+                            <div className="workspace-grid">
+                                <SearchPanel
+                                    gameQuery={query}
+                                    gameOptions={suggestions}
+                                    selectedGame={selectedGame}
+                                    limit={limit}
+                                    analysisMode={analysisMode}
+                                    loading={loading}
+                                    onGameChange={handleQueryChange}
+                                    onGameSelect={handleSelect}
+                                    onLimitChange={setLimit}
+                                    onAnalysisModeChange={setAnalysisMode}
+                                    onAnalyze={handleAnalyze}
+                                />
+                                <HeroGameShowcase selectedGame={selectedGame} onSelect={handleSelect} />
+                            </div>
+                            <div className="workspace-output">
+                                {error ? <ErrorBlock message={error} /> : null}
+                                {loading ? (
+                                    <LoadingBlock
+                                        description={progress?.message}
+                                        progressPercent={progress?.progressPercent}
+                                        queueDebug={progress?.queueDebug}
+                                        debug={progress?.debug}
                                     />
-                                    <HeroGameShowcase selectedGame={selectedGame} onSelect={handleSelect} />
-                                </div>
-                                <div className="workspace-output" ref={reportRef}>
-                                    {error ? <ErrorBlock message={error} /> : null}
-                                    {loading ? (
-                                        <LoadingBlock
-                                            description={progress?.message}
-                                            progressPercent={progress?.progressPercent}
-                                            queueDebug={progress?.queueDebug}
-                                            debug={progress?.debug}
-                                        />
-                                    ) : result ? (
-                                        <Suspense fallback={<LoadingBlock />}>
+                                ) : result ? (
+                                    <Suspense fallback={<LoadingBlock />}>
+                                        <div className="report-content" ref={handleReportMount}>
                                             <ResultGrid
                                                 result={result}
                                                 dataSourceMode={dataSourceMode}
                                                 analysisContext={analysisContext}
                                             />
-                                        </Suspense>
-                                    ) : !error ? (
-                                        <EmptyBlock
-                                            title="Analysis report"
-                                            description="Run an analysis to see a summary, sentiment, and the topics players talk about most."
-                                        />
-                                    ) : null}
-                                </div>
-                            </>
-                        ) : (
-                            <Suspense fallback={<LoadingBlock />}>
-                                <div className="workspace-document">
-                                    {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
-                                </div>
-                            </Suspense>
-                        )}
-                    </main>
-                </div>
+                                        </div>
+                                    </Suspense>
+                                ) : !error ? (
+                                    <EmptyBlock
+                                        title="Analysis report"
+                                        description="Run an analysis to see player sentiment, common themes, and a review summary."
+                                    />
+                                ) : null}
+                            </div>
+                        </>
+                    ) : (
+                        <Suspense fallback={<LoadingBlock />}>
+                            <div className="workspace-document">
+                                {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
+                            </div>
+                        </Suspense>
+                    )}
+                </main>
             </div>
         </ConfigProvider>
     );

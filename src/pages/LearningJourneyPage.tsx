@@ -3,7 +3,6 @@ import {Button, Card, Col, Progress, Row, Space, Tag, Typography} from 'antd';
 import {useState} from 'react';
 import {motion} from 'framer-motion';
 import {MotionReveal} from '../components/motion/Reveal';
-import HudOverlay from '../components/motion/HudOverlay';
 import {
     learningCourses,
     portfolioProjects,
@@ -73,7 +72,6 @@ function CourseCard({course, notesOpen, onToggleNotes}: CourseCardProps) {
                 body: {padding: 32},
             }}
         >
-            <HudOverlay reticlePosition="bottom-left" scanDelay={0.35} />
             <Space orientation="vertical" size={28} style={{width: '100%'}}>
                 <Row gutter={[28, 28]} align="stretch">
                     <Col xs={24} lg={15}>
@@ -715,7 +713,6 @@ function ResearchWorkspace({
                     body: {padding: 26},
                 }}
             >
-                <HudOverlay scanDelay={0.65} />
                 <Row gutter={[20, 20]}>
                     <Col xs={24} xl={14}>
                         <Space orientation="vertical" size={18} style={{width: '100%'}}>
@@ -1423,7 +1420,6 @@ function ProjectCard({project}: ProjectCardProps) {
                     body: {padding: 28},
                 }}
             >
-                <HudOverlay scanDelay={0.9} />
                 <Row gutter={[24, 24]}>
                     <Col xs={24} lg={14}>
                         <Space orientation="vertical" size={16} style={{width: '100%'}}>
@@ -2010,7 +2006,6 @@ function LearningJourneyPage() {
                         body: {padding: 28},
                     }}
                 >
-                    <HudOverlay scanDelay={0.15} />
                     <Row gutter={[24, 24]} align="middle">
                         <Col xs={24} lg={15}>
                             <Space orientation="vertical" size={16} style={{width: '100%'}}>
@@ -2268,7 +2263,6 @@ function LearningJourneyPage() {
                         boxShadow: '0 18px 42px rgba(0,0,0,0.24)',
                     }}
                 >
-                    <HudOverlay reticlePosition="bottom-left" scanDelay={1.2} />
                     <Text
                         style={{
                             display: 'block',

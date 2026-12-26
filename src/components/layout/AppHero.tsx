@@ -1,8 +1,13 @@
+import controller from '../../assets/controller.png';
+
 function AppHero() {
     return (
         <header className="workspace-heading">
-            <h1>Steam review analysis</h1>
-            <p>See what players love, where they struggle, and which themes come up most in Steam reviews.</p>
+            <div>
+                <h1>Steam Review Analyzer</h1>
+                <p>Find out what players love, what frustrates them, and which topics come up most in Steam reviews.</p>
+            </div>
+            <img src={controller} alt="" />
         </header>
     );
 }

@@ -1,14 +1,9 @@
-import {
-    BarChartOutlined,
-    BookOutlined,
-    CodeOutlined,
-    DashboardOutlined,
-} from '@ant-design/icons';
+import {env} from '../../config/env';
 
 const pages = [
-    {id: 'home', label: 'Review analyzer', icon: DashboardOutlined},
-    {id: 'source-review', label: 'Source review', icon: CodeOutlined},
-    {id: 'learning-journey', label: 'Learning journey', icon: BookOutlined},
+    {id: 'home', label: 'Analyzer'},
+    {id: 'source-review', label: 'Source review'},
+    {id: 'learning-journey', label: 'Learning journey'},
 ] as const;
 
 export type AppPage = typeof pages[number]['id'];
@@ -20,26 +15,29 @@ type AppHeaderProps = {
 
 function AppHeader({currentPage, onNavigate}: AppHeaderProps) {
     return (
-        <aside className="workspace-sidebar">
+        <header className="workspace-header">
             <button className="workspace-brand" type="button" onClick={() => onNavigate('home')}>
-                <span className="workspace-brand-mark" aria-hidden="true"><BarChartOutlined /></span>
+                <img src="/favicon.svg" alt="" width="36" height="32" />
                 <span>Review Lab</span>
             </button>
 
             <nav className="workspace-nav" aria-label="Workspace">
-                {pages.map(({id, label, icon: Icon}) => (
+                {pages.map(({id, label}) => (
                     <button
                         key={id}
                         type="button"
                         aria-current={currentPage === id ? 'page' : undefined}
                         onClick={() => onNavigate(id)}
                     >
-                        <Icon aria-hidden="true" />
-                        <span>{label}</span>
+                        {label}
                     </button>
                 ))}
             </nav>
-        </aside>
+
+            <span className="workspace-source">
+                {env.mockMode ? 'Demo data' : 'Live API'}
+            </span>
+        </header>
     );
 }
 

@@ -1,6 +1,5 @@
 import {FolderOpenOutlined} from '@ant-design/icons';
 import {Collapse, Space, Tag, Typography} from 'antd';
-import HudOverlay from '../motion/HudOverlay';
 import {backendRepoTree, sourceSections} from '../../data/sourceFiles';
 
 const {Paragraph, Text} = Typography;
@@ -17,7 +16,6 @@ function RepoStructure() {
                 boxShadow: '0 18px 48px rgba(2,6,23,0.18)',
             }}
         >
-            <HudOverlay scanDelay={1.15} />
             <Space orientation="vertical" size={20} style={{width: '100%'}}>
                 <div className="hud-divider">
                     <div className="ui-title-row">

@@ -1,4 +1,4 @@
-import {SearchOutlined} from '@ant-design/icons';
+import {SlidersOutlined} from '@ant-design/icons';
 import type {AnalysisMode} from '../../types/analyze';
 import type {GameOption} from '../../types/game';
 import AnalysisModeSwitch from './AnalysisModeSwitch';
@@ -9,6 +9,7 @@ import ReviewLimitInput from './ReviewLimitInput';
 type SearchPanelProps = {
     gameQuery: string;
     gameOptions: GameOption[];
+    selectedGame: GameOption | null;
     limit: number;
     analysisMode: AnalysisMode;
     loading: boolean;
@@ -22,6 +23,7 @@ type SearchPanelProps = {
 function SearchPanel({
     gameQuery,
     gameOptions,
+    selectedGame,
     limit,
     analysisMode,
     loading,
@@ -34,13 +36,18 @@ function SearchPanel({
     return (
         <section className="workspace-panel analysis-setup" aria-labelledby="analysis-setup-title">
             <div className="workspace-panel-heading">
-                <span className="workspace-section-icon"><SearchOutlined /></span>
+                <span className="workspace-section-icon"><SlidersOutlined /></span>
                 <h2 id="analysis-setup-title">New analysis</h2>
             </div>
 
             <div className="analysis-fields">
                 <div className="analysis-field">
-                    <label htmlFor="analysis-game">Game title or Steam App ID</label>
+                    <label htmlFor="analysis-game">
+                        Game title or Steam App ID
+                        {selectedGame && selectedGame.label !== selectedGame.appId && (
+                            <small>{selectedGame.appId === gameQuery ? selectedGame.label : '#' + selectedGame.appId}</small>
+                        )}
+                    </label>
                     <GameAutocomplete
                         value={gameQuery}
                         options={gameOptions}
@@ -50,7 +57,7 @@ function SearchPanel({
                 </div>
 
                 <div className="analysis-field">
-                    <label htmlFor="analysis-limit">Review sample size</label>
+                    <label htmlFor="analysis-limit">Sample size</label>
                     <div className="analysis-limit-row">
                         <ReviewLimitInput value={limit} onChange={onLimitChange} />
                         <span>5–100 reviews</span>
