@@ -34,7 +34,14 @@ function SearchPanel({
     onAnalyze,
 }: SearchPanelProps) {
     return (
-        <section className="workspace-panel analysis-setup" aria-labelledby="analysis-setup-title">
+        <form
+            className="workspace-panel analysis-setup"
+            aria-labelledby="analysis-setup-title"
+            onSubmit={event => {
+                event.preventDefault();
+                if (!loading) void onAnalyze();
+            }}
+        >
             <div className="workspace-panel-heading">
                 <span className="workspace-section-icon"><SlidersOutlined /></span>
                 <h2 id="analysis-setup-title">New analysis</h2>
@@ -61,6 +68,18 @@ function SearchPanel({
                     <div className="analysis-limit-row">
                         <ReviewLimitInput value={limit} onChange={onLimitChange} />
                         <span>5–100 reviews</span>
+                        <div className="limit-presets">
+                            {[25, 50, 100].map(size => (
+                                <button
+                                    type="button"
+                                    key={size}
+                                    aria-pressed={size === limit}
+                                    onClick={() => onLimitChange(size)}
+                                >
+                                    {size}
+                                </button>
+                            ))}
+                        </div>
                     </div>
                 </div>
 
@@ -68,9 +87,9 @@ function SearchPanel({
             </div>
 
             <div className="analysis-actions">
-                <AnalyzeButton loading={loading} mode={analysisMode} onClick={onAnalyze} />
+                <AnalyzeButton loading={loading} mode={analysisMode} />
             </div>
-        </section>
+        </form>
     );
 }
 

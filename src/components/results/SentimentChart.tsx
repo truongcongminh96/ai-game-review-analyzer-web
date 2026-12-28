@@ -4,6 +4,7 @@ import SectionCard from '../common/SectionCard';
 
 type SentimentChartProps = {
     sentiment: SentimentBreakdown;
+    onFilter?: (tone: keyof SentimentBreakdown) => void;
 };
 
 const segments = [
@@ -12,13 +13,15 @@ const segments = [
     {key: 'negative', label: 'Negative'},
 ] as const;
 
-function SentimentChart({sentiment}: SentimentChartProps) {
+function SentimentChart({sentiment, onFilter}: SentimentChartProps) {
     return (
         <SectionCard title="Sentiment breakdown" icon={<BarChartOutlined />} iconTone="cyan">
             <ul className="report-sentiment">
                 {segments.map(({key, label}) => (
                     <li className={`report-sentiment-${key}`} key={key}>
-                        <span>{label}</span>
+                        {onFilter ? (
+                            <button type="button" onClick={() => onFilter(key)}>{label}</button>
+                        ) : <span>{label}</span>}
                         <div className="report-sentiment-track" aria-hidden="true">
                             <span style={{width: `${Math.max(0, Math.min(100, sentiment[key]))}%`}} />
                         </div>

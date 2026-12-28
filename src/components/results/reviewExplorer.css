@@ -84,6 +84,7 @@
 .review-filters input,
 .review-filters select {
     min-width: 0;
+    max-width: 100%;
     border: 1px solid var(--workspace-ink);
     padding: 9px;
     color: inherit;
@@ -142,8 +143,12 @@
 }
 
 @media (max-width: 600px) {
-    .review-filters input { flex-basis: 100%; }
-    .review-filters select { flex: 1; }
+    .review-filters > :is(input, select, button) {
+        flex: 1 1 100%;
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
     .review-meta { gap: 5px 12px; font-size: 12px; }
     .review-topics button { padding: 6px; }
 }

@@ -1,4 +1,6 @@
 import {env} from '../config/env';
+import {getMockAnalyzeApiResponse} from '../data/mock/mockAnalyzeResult';
+import type {Sample} from './useReportHistory';
 import {useState} from 'react';
 import {analyzeReviews} from '../services/api.ts';
 import type {
@@ -72,7 +74,14 @@ export const useAnalyzeReviews = () => {
         }
     };
 
+    const openSample = ({game, reviewLimit, mode}: Sample) => {
+        const payload = getMockAnalyzeApiResponse(game.appId, mode, reviewLimit);
+        setResult(mapAnalyzeResult(payload, game.label, mode));
+        setError(null);
+    };
+
     return {
+        openSample,
         result,
         loading,
         error,

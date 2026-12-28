@@ -2,6 +2,8 @@ import {env} from '../../config/env';
 
 const pages = [
     {id: 'home', label: 'Analyzer'},
+    {id: 'history', label: 'History'},
+    {id: 'compare', label: 'Compare'},
     {id: 'source-review', label: 'Source review'},
     {id: 'learning-journey', label: 'Learning journey'},
 ] as const;
@@ -14,6 +16,7 @@ type AppHeaderProps = {
 };
 
 function AppHeader({currentPage, onNavigate}: AppHeaderProps) {
+    const visiblePages = env.mockMode ? pages : pages.filter(page => page.id !== 'history' && page.id !== 'compare');
     return (
         <header className="workspace-header">
             <button className="workspace-brand" type="button" onClick={() => onNavigate('home')}>
@@ -22,7 +25,7 @@ function AppHeader({currentPage, onNavigate}: AppHeaderProps) {
             </button>
 
             <nav className="workspace-nav" aria-label="Workspace">
-                {pages.map(({id, label}) => (
+                {visiblePages.map(({id, label}) => (
                     <button
                         key={id}
                         type="button"

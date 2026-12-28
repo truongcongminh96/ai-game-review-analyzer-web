@@ -137,7 +137,7 @@ type DemoReport = AnalyzeRunDetail & {
     overview: {review_count: number; sentiment: SentimentBreakdown; summary: string};
 };
 
-function buildReport(appId: string, limit: number, offset = 0): DemoReport {
+export function getDemoReport(appId: string, limit: number, offset = 0): DemoReport {
     const reviews = getDemoReviews(appId, limit, offset);
     const game = mockGames.find(game => game.appId === appId);
     if (!game) {
@@ -172,7 +172,7 @@ export function getMockAnalyzeApiResponse(
     mode: AnalysisMode = 'standard',
     limit = 50
 ): AnalyzeApiResponse {
-    const report = buildReport(appId, limit);
+    const report = getDemoReport(appId, limit);
     if (mode === 'advanced') return report;
 
     return {
@@ -194,7 +194,7 @@ function parseRun(runId: string): [string, number, number] {
 
 function resolveRun(runId: string) {
     const [appId, limit, offset] = parseRun(runId);
-    return buildReport(appId, limit, offset);
+    return getDemoReport(appId, limit, offset);
 }
 
 export function getMockAnalysisRunEvidence(
@@ -210,7 +210,7 @@ export function getMockAnalysisRunEvidence(
 }
 
 export function getMockGameHistory(appId: string, limit = 10): AnalyzeGameHistory {
-    const reports = [50, 25, 0].map(offset => buildReport(appId, 50, offset));
+    const reports = [50, 25, 0].map(offset => getDemoReport(appId, 50, offset));
     return {
         game: reports[0].game,
         items: reports.slice(0, limit).map(report => ({

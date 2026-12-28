@@ -145,6 +145,13 @@ Choose a sample game or type its name or Steam App ID. Select 5 to 100 reviews a
 - Select a finding to see matching reviews. Filter by sentiment, search the text or reset the filters.
 - Advanced mode shows evidence quotes and compares the selected sample with the oldest 50 simulated reviews for that game. Changes are expressed in percentage points. Samples larger than 50 overlap the reference set.
 
+### Explore reports
+
+- Choose 25, 50 or 100 reviews with the shortcuts, or enter a custom size from 5 to 100. Click a sentiment in the dashboard to filter the displayed reviews.
+- Combine text, sentiment, recommendation and topic filters. Sort by date, helpful votes or hours played.
+- History saves the last 30 successful demo analyses in local storage on this browser. Opening a report rebuilds it from the local dataset and its saved game, sample size and analysis mode.
+- Select two reports in History, or open Compare and choose games directly. The chart shows the second sample minus the first in percentage points. Swap reverses the direction. Analyses of the same game use overlapping samples.
+
 ## Project Structure
 
 ```text

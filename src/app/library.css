@@ -1,0 +1,282 @@
+.lab-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding-top: 36px;
+}
+
+.lab-page h1 {
+    margin: 0;
+    font: 600 clamp(38px, 5vw, 54px)/1 var(--workspace-display);
+}
+
+.lab-page p {
+    margin: 10px 0 0;
+    color: var(--workspace-muted);
+    line-height: 1.65;
+}
+
+.lab-actions,
+.compare-pickers {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.lab-actions button,
+.lab-page button,
+.lab-page select,
+.limit-presets button {
+    padding: 9px 13px;
+    border: 1px solid var(--workspace-ink);
+    background: white;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.lab-page button:hover:not(:disabled),
+.lab-actions button:hover,
+.limit-presets button:hover {
+    background: var(--workspace-wash);
+}
+
+.lab-page button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.lab-page .lab-primary,
+.lab-actions .lab-primary,
+.limit-presets button[aria-pressed="true"],
+.game-library-demo button[aria-pressed="true"] > .anticon {
+    color: white;
+    background: var(--workspace-ink);
+}
+
+.lab-page .lab-primary:hover:not(:disabled),
+.lab-actions .lab-primary:hover {
+    background: #383838;
+}
+
+.lab-actions {
+    justify-content: space-between;
+}
+
+.report-actions {
+    justify-content: flex-start;
+    gap: 9px;
+}
+
+.limit-presets {
+    display: flex;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.limit-presets button {
+    font-size: 13px;
+    padding: 6px 9px;
+}
+
+.analysis-limit-row {
+    flex-wrap: wrap;
+}
+
+.lab-empty {
+    padding: 36px;
+    text-align: center;
+}
+
+.lab-empty h2,
+.compare-game h2 {
+    font: 600 30px/1.15 var(--workspace-display);
+}
+
+.history-list {
+    margin: 0;
+    padding: 0 18px;
+    list-style: none;
+}
+
+.history-list li,
+.history-list label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.history-list li {
+    padding: 18px 0;
+}
+
+.history-list li + li {
+    border-top: 1px dashed var(--workspace-border);
+}
+
+.history-list label {
+    cursor: pointer;
+    flex: 1 1 315px;
+    flex-wrap: nowrap;
+}
+
+.history-list input {
+    flex: none;
+    width: 19px;
+    height: 19px;
+    accent-color: var(--workspace-ink);
+}
+
+.history-list strong {
+    font: 600 23px/1.2 var(--workspace-display);
+}
+
+.history-list small {
+    display: block;
+    margin-top: 6px;
+    color: var(--workspace-muted);
+}
+
+.history-list li:has(:checked) strong {
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+}
+
+.compare-pickers {
+    align-items: flex-end;
+}
+
+.compare-pickers label {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.compare-pickers select {
+    min-width: 0;
+    width: 100%;
+    font-weight: 400;
+    text-overflow: ellipsis;
+}
+
+.compare-pickers .swap-samples {
+    order: 0;
+}
+
+.compare-pickers label:last-of-type {
+    order: 1;
+}
+
+.comparison .workspace-panel-heading {
+    padding: 14px 20px;
+    border-bottom: 2px solid;
+}
+
+.comparison-row,
+.comparison-metric,
+.comparison-value {
+    display: grid;
+    align-items: center;
+    gap: 16px;
+}
+
+.comparison-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 20px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--workspace-border);
+}
+
+.comparison-legend {
+    font: 600 22px/1.25 var(--workspace-display);
+}
+
+.comparison-metric {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    text-transform: capitalize;
+}
+
+.comparison-value {
+    grid-template-columns: minmax(0, 1fr) auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.comparison p {
+    padding: 4px 20px 16px;
+    font-size: 13px;
+}
+
+.compare-game {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+}
+
+.compare-game h2,
+.compare-game dd {
+    margin: 0;
+}
+
+.compare-game dl { margin-block: 0 24px; }
+.compare-game dt { margin-block: 16px 4px; color: var(--workspace-muted); }
+.compare-game dd { font-weight: bold; }
+.compare-game button { margin-top: auto; }
+
+.report-sentiment button {
+    padding: 4px 0;
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 1060px) {
+    .workspace-header { gap: 12px; }
+    .workspace-nav { gap: 4px; }
+    .workspace-nav button { padding-inline: 7px; font-size: 13px; }
+    .workspace-source { padding-left: 10px; }
+}
+
+@media (max-width: 900px) {
+    .workspace-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 16px 0 10px;
+    }
+
+    .workspace-nav { width: 100%; order: 1; justify-content: space-between; }
+    .workspace-source { border: 0; }
+}
+
+@media (max-width: 680px) {
+    .workspace-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .workspace-nav button { padding: 10px 2px; font-size: clamp(11px, 3.55vw, 14px); }
+    .workspace-nav:has(button:nth-child(5)) button:last-child { grid-column: span 2; }
+    .lab-page { gap: 19px; padding-top: 26px; }
+    .lab-page select { max-width: 100%; }
+    .lab-actions button { padding: 9px; font-size: 13px; }
+    .lab-page .lab-actions > * { width: 100%; }
+    .history-list li { display: grid; grid-template-columns: 1fr auto; gap: 9px; }
+    .history-list label, .history-list li > span { grid-column: 1 / -1; }
+    .history-list li > span { padding-left: 33px; font-size: 13px; }
+    .compare-pickers { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .compare-pickers .swap-samples { justify-self: center; }
+    .comparison-row { margin-inline: 12px; gap: 12px; }
+    .comparison-value { gap: 6px; }
+    .comparison-value strong { font-size: 12px; }
+    .lab-page button, .lab-page select { min-height: 42px; }
+    .comparison-legend { font-size: 18px; }
+    .limit-presets { margin: 0; }
+    .limit-presets button { min-width: 54px; min-height: 38px; }
+    .report-actions { gap: 7px; }
+    .report-actions button { flex: auto; }
+}

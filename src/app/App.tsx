@@ -11,18 +11,23 @@ import {env} from '../config/env';
 import {useAnalyzeReviews} from '../hooks/useAnalyzeReviews';
 import {useGameSearch} from '../hooks/useGameSearch';
 import type {AnalysisMode} from '../types/analyze';
-import type {GameOption} from '../types/game';
+import {mockGames} from '../data/mock/mockGames';
+import {useReportHistory, type Pair, type Sample} from '../hooks/useReportHistory';
+import './library.css';
 import {DEFAULT_REVIEW_LIMIT} from '../utils/constants';
 
 const SourceReviewPage = lazy(() => import('../pages/SourceReviewPage.tsx'));
 const ResultGrid = lazy(() => import('../components/results/ResultGrid'));
 const LearningJourneyPage = lazy(() => import('../pages/LearningJourneyPage.tsx'));
 
-type AnalysisContext = {
-    game: GameOption;
-    reviewLimit: number;
-    mode: AnalysisMode;
-};
+const HistoryPage = lazy(() => import('../pages/HistoryPage'));
+const ComparePage = lazy(() => import('../pages/ComparePage'));
+
+function comparisonFor(sample?: Sample): Pair {
+    const first = sample ?? {game: mockGames[0], reviewLimit: 100, mode: 'standard'};
+    const otherGame = mockGames.find(game => game.appId !== first.game.appId) ?? mockGames[0];
+    return [first, {game: otherGame, reviewLimit: first.reviewLimit, mode: first.mode}];
+}
 
 const workspaceTheme = {
     token: {
@@ -41,10 +46,12 @@ function App() {
     const [currentPage, setCurrentPage] = useState<AppPage>('home');
     const [limit, setLimit] = useState(DEFAULT_REVIEW_LIMIT);
     const [analysisMode, setAnalysisMode] = useState<AnalysisMode>(env.defaultAnalysisMode);
-    const [analysisContext, setAnalysisContext] = useState<AnalysisContext | null>(null);
+    const [analysisContext, setAnalysisContext] = useState<Sample | null>(null);
+    const history = useReportHistory();
+    const [comparison, setComparison] = useState<Pair>(() => comparisonFor());
     const scrollToReport = useRef(false);
     const {query, selectedGame, suggestions, handleQueryChange, handleSelect} = useGameSearch();
-    const {result, loading, error, progress, runAnalysis} = useAnalyzeReviews();
+    const {result, loading, error, progress, runAnalysis, openSample} = useAnalyzeReviews();
     const dataSourceMode = env.mockMode ? 'mock' : 'live';
     const isHome = currentPage === 'home';
 
@@ -53,7 +60,9 @@ function App() {
         const analyzedResult = await runAnalysis(selectedGame, limit, analysisMode);
         if (analyzedResult && selectedGame) {
             scrollToReport.current = true;
-            setAnalysisContext({game: selectedGame, reviewLimit: limit, mode: analysisMode});
+            const sample = {game: selectedGame, reviewLimit: limit, mode: analysisMode};
+            setAnalysisContext(sample);
+            if (env.mockMode) history.record(sample);
         }
     };
 
@@ -62,6 +71,22 @@ function App() {
             setCurrentPage(page);
             window.scrollTo({top: 0, behavior: 'instant'});
         }
+    };
+
+    const openReport = (sample: Sample) => {
+        if (loading) return;
+        handleSelect(sample.game.appId);
+        setLimit(sample.reviewLimit);
+        setAnalysisMode(sample.mode);
+        setAnalysisContext(sample);
+        scrollToReport.current = true;
+        openSample(sample);
+        handleNavigate('home');
+    };
+
+    const compare = (pair: Pair) => {
+        setComparison(pair);
+        handleNavigate('compare');
     };
 
     // Wait for the lazy report to mount so the loading placeholder doesn't limit scrolling.
@@ -114,6 +139,10 @@ function App() {
                                         <div className="report-content" ref={handleReportMount}>
                                             <ResultGrid
                                                 result={result}
+                                                onCompare={env.mockMode && analysisContext
+                                                    ? () => compare(comparisonFor(analysisContext))
+                                                    : undefined}
+                                                onViewHistory={env.mockMode ? () => handleNavigate('history') : undefined}
                                                 dataSourceMode={dataSourceMode}
                                                 analysisContext={analysisContext}
                                             />
@@ -129,9 +158,34 @@ function App() {
                         </>
                     ) : (
                         <Suspense fallback={<LoadingBlock />}>
-                            <div className="workspace-document">
-                                {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
-                            </div>
+                            {currentPage === 'history' ? (
+                                <HistoryPage
+                                    runs={history.runs}
+                                    temporary={history.temporary}
+                                    loading={loading}
+                                    onOpen={openReport}
+                                    onCompare={compare}
+                                    onRemove={savedAt => {
+                                        history.remove(savedAt);
+                                        if (comparison.some(item => 'savedAt' in item && item.savedAt === savedAt)) {
+                                            setComparison(comparisonFor());
+                                        }
+                                    }}
+                                    onAnalyze={() => handleNavigate('home')}
+                                />
+                            ) : currentPage === 'compare' ? (
+                                <ComparePage
+                                    pair={comparison}
+                                    onChange={setComparison}
+                                    runs={history.runs}
+                                    onOpen={openReport}
+                                    loading={loading}
+                                />
+                            ) : (
+                                <div className="workspace-document">
+                                    {currentPage === 'source-review' ? <SourceReviewPage /> : <LearningJourneyPage />}
+                                </div>
+                            )}
                         </Suspense>
                     )}
                 </main>

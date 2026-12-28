@@ -1,4 +1,4 @@
-import {useMemo, useRef, useState} from 'react';
+import {useImperativeHandle, useMemo, useRef, useState, type Ref} from 'react';
 import {CommentOutlined, LikeOutlined, WarningOutlined} from '@ant-design/icons';
 import {Pagination} from 'antd';
 import {findings, getDemoReviews, matchesFinding} from '../../data/mock/mockAnalyzeResult';
@@ -6,18 +6,25 @@ import type {AnalyzeInsightItem} from '../../types/analyze';
 import SectionCard from '../common/SectionCard';
 import './reviewExplorer.css';
 
+export type ExplorerHandle = {
+    show: (sentiment: string) => void;
+};
+
 type ReviewExplorerProps = {
+    ref: Ref<ExplorerHandle>;
     appId: string;
     limit: number;
 };
 
 const pageSize = 5;
 
-function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
+function ReviewExplorer({appId, limit, ref}: ReviewExplorerProps) {
     const [finding, setFinding] = useState<AnalyzeInsightItem | null>(null);
     const [sentiment, setSentiment] = useState('');
     const [query, setQuery] = useState('');
     const [page, setPage] = useState(1);
+    const [sort, setSort] = useState('recent');
+    const [recommendation, setRecommendation] = useState('');
     const explorer = useRef<HTMLDivElement>(null);
     const {reviews, topics, praises, issues} = useMemo(() => {
         const reviews = getDemoReviews(appId, limit);
@@ -32,8 +39,12 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
     const filtered = reviews.filter(review =>
         (!finding || matchesFinding(review, finding.kind, finding.label)) &&
         (!sentiment || review.sentiment === sentiment) &&
+        (!recommendation || review.voted_up === (recommendation === 'yes')) &&
         review.review_text.toLowerCase().includes(normalizedQuery)
     );
+    if (sort === 'helpful') filtered.sort((a, b) => b.helpful_votes - a.helpful_votes);
+    if (sort === 'playtime') filtered.sort((a, b) => b.playtime_hours - a.playtime_hours);
+    if (sort === 'oldest') filtered.reverse();
     const start = (page - 1) * pageSize;
 
     const showReviews = () => {
@@ -41,12 +52,22 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
         explorer.current?.scrollIntoView({block: 'start'});
     };
 
-    const selectFinding = (item: AnalyzeInsightItem | null) => {
-        setFinding(item);
+    const resetFilters = () => {
+        setFinding(null);
         setSentiment('');
+        setRecommendation('');
+        setSort('recent');
         setQuery('');
         setPage(1);
     };
+
+    useImperativeHandle(ref, () => ({
+        show(tone) {
+            resetFilters();
+            setSentiment(tone);
+            showReviews();
+        },
+    }));
 
     const findingButton = (item: AnalyzeInsightItem) => (
         <button
@@ -55,7 +76,9 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
             aria-label={`${item.label}, ${item.evidence_count} ${item.evidence_count === 1 ? 'review' : 'reviews'}`}
             aria-pressed={finding?.id === item.id}
             onClick={() => {
-                selectFinding(item);
+                if (item.kind !== 'topic') resetFilters();
+                setFinding(item);
+                setPage(1);
                 showReviews();
             }}
         >
@@ -85,7 +108,10 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
             <div className="review-explorer" ref={explorer} tabIndex={-1}>
                 <SectionCard title="Review explorer" icon={<CommentOutlined />}>
                     <div className="review-topics" role="group" aria-label="Topics">
-                        <button type="button" aria-pressed={!finding} onClick={() => selectFinding(null)}>
+                        <button type="button" aria-pressed={!finding} onClick={() => {
+                            setFinding(null);
+                            setPage(1);
+                        }}>
                             All reviews <strong>{limit}</strong>
                         </button>
                         {topics.map(findingButton)}
@@ -114,7 +140,32 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
                             <option value="neutral">Neutral</option>
                             <option value="negative">Negative</option>
                         </select>
-                        <button type="button" onClick={() => selectFinding(null)}>Reset filters</button>
+                        <select
+                            aria-label="Filter by recommendation"
+                            value={recommendation}
+                            onChange={event => {
+                                setRecommendation(event.target.value);
+                                setPage(1);
+                            }}
+                        >
+                            <option value="">All recommendations</option>
+                            <option value="yes">Recommended</option>
+                            <option value="no">Not recommended</option>
+                        </select>
+                        <select
+                            aria-label="Sort reviews"
+                            value={sort}
+                            onChange={event => {
+                                setSort(event.target.value);
+                                setPage(1);
+                            }}
+                        >
+                            <option value="recent">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="helpful">Most helpful</option>
+                            <option value="playtime">Most hours played</option>
+                        </select>
+                        <button type="button" onClick={resetFilters}>Reset filters</button>
                     </div>
                     <p role="status" className="review-count">
                         {filtered.length} of {limit} simulated reviews{finding && ` · ${finding.label}`}
@@ -125,6 +176,7 @@ function ReviewExplorer({appId, limit}: ReviewExplorerProps) {
                             <li key={review.review_id}>
                                 <div className="review-meta">
                                     <strong className={`report-sentiment-${review.sentiment}`}>{review.sentiment}</strong>
+                                    <span>{review.voted_up ? 'Recommended' : 'Not recommended'}</span>
                                     <span>{review.playtime_hours}h played</span>
                                     <span>{review.helpful_votes} helpful</span>
                                     <time>{review.reviewed_at?.slice(0, 10)}</time>
