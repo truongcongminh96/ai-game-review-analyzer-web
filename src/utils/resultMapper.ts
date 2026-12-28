@@ -173,10 +173,29 @@ const normalizeSentimentFromCounts = (
     return Math.max(0, Math.min(100, Math.round((value / reviewCount) * 100)));
 };
 
-const mapSentiment = (payload: AnalyzeApiResponse | null | undefined) => {
+export const mapSentiment = (payload: AnalyzeApiResponse | null | undefined) => {
     const reviewCount = resolveReviewCount(payload);
 
     if (typeof reviewCount === 'number' && reviewCount > 0) {
+        const keys = ['positive', 'neutral', 'negative'] as const;
+        const counts = keys.map(key => resolveSentimentValue(payload, key));
+        if (counts.every(value => value != null && Number.isInteger(value) && value >= 0)
+            && counts.reduce<number>((sum, value) => sum + (value ?? 0), 0) === reviewCount) {
+            // Assign rounding leftovers to the largest remainders so the chart totals 100%.
+            const shares = keys.map((key, index) => ({
+                key,
+                percent: Math.floor(100 * counts[index]! / reviewCount),
+                remainder: (100 * counts[index]!) % reviewCount,
+            }));
+            const remaining = 100 - shares.reduce((sum, share) => sum + share.percent, 0);
+            shares.sort((a, b) => b.remainder - a.remainder);
+            const percentages = {...DEFAULT_SENTIMENT};
+            shares.forEach(({key, percent}, index) => {
+                percentages[key] = percent + (index < remaining ? 1 : 0);
+            });
+            return percentages;
+        }
+
         return {
             positive: normalizeSentimentFromCounts(
                 resolveSentimentValue(payload, 'positive'),

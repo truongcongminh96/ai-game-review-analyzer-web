@@ -6,6 +6,7 @@ import {
     RiseOutlined,
 } from '@ant-design/icons';
 import {Button, Col, Row, Space, Tag, Tooltip, Typography} from 'antd';
+import {env} from '../../config/env';
 import {useState} from 'react';
 import {compareAnalysisRuns, getGameHistory} from '../../services/api';
 import type {
@@ -156,7 +157,7 @@ const renderInsightCard = (
                                     fontWeight: 700,
                                 }}
                             >
-                                Confidence {confidencePercent(item.confidence)}
+                                {confidencePercent(item.confidence)} {env.mockMode ? 'of sample' : 'confidence'}
                             </Tag>
                             <Tag
                                 className="hud-chip"
@@ -170,7 +171,7 @@ const renderInsightCard = (
                                     fontWeight: 700,
                                 }}
                             >
-                                Stored evidence {item.evidence_count}
+                                {item.evidence_count} {item.evidence_count === 1 ? 'review' : 'reviews'}
                             </Tag>
                         </Space>
                     </div>
@@ -287,7 +288,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
 
     return (
         <SectionCard
-            title="Run details and history"
+            title="Run details"
             icon={<ExperimentOutlined />}
             iconTone="hot"
             extra={
@@ -303,7 +304,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                         fontWeight: 700,
                     }}
                 >
-                    run {report.run_id.slice(0, 8)}
+                    {env.mockMode ? 'Demo sample' : 'Run ' + report.run_id.slice(0, 8)}
                 </Tag>
             }
         >
@@ -500,11 +501,12 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                     >
                         <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
                             <Text style={{color: 'var(--workspace-ink)', fontWeight: 700}}>
-                                Compare with previous Advanced run
+                                {env.mockMode ? 'Compare review samples' : 'Compare with a previous run'}
                             </Text>
                             <Text style={{color: 'var(--workspace-muted)'}}>
-                                Pulls recent history for this game and compares the last stored run
-                                against the current one.
+                                {env.mockMode
+                                    ? 'Compare sentiment with the oldest 50 simulated reviews. Samples above 50 overlap this set.'
+                                    : 'Compare sentiment with another stored run for this game.'}
                             </Text>
                         </div>
 
@@ -520,7 +522,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                 fontWeight: 700,
                             }}
                         >
-                            Compare runs
+                            {env.mockMode ? 'Compare samples' : 'Compare runs'}
                         </Button>
                     </div>
 
@@ -558,7 +560,7 @@ function AdvancedInsightsPanel({report, onSelectInsight}: AdvancedInsightsPanelP
                                                 fontWeight: 700,
                                             }}
                                         >
-                                            <RiseOutlined /> {label} {tone.prefix}{value}
+                                            <RiseOutlined /> {label} {tone.prefix}{value}{env.mockMode ? ' pp' : ''}
                                         </Tag>
                                     );
                                 })}

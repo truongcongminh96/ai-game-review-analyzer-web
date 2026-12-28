@@ -40,7 +40,7 @@ function SearchPanel({
                 <h2 id="analysis-setup-title">New analysis</h2>
             </div>
 
-            <div className="analysis-fields">
+            <div className="analysis-fields" inert={loading}>
                 <div className="analysis-field">
                     <label htmlFor="analysis-game">
                         Game title or Steam App ID

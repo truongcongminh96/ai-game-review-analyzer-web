@@ -1,16 +1,17 @@
 import {ArrowRightOutlined, CheckOutlined, PlaySquareOutlined} from '@ant-design/icons';
 import {env} from '../../config/env';
-import {demoGames, mockGames} from '../../data/mock/mockGames';
+import {mockGames} from '../../data/mock/mockGames';
 import type {GameOption} from '../../types/game';
-import {buildSteamCapsuleImage, buildSteamHeaderImage} from '../../utils/steam';
+import {buildSteamCapsuleImage} from '../../utils/steam';
 
 type HeroGameShowcaseProps = {
     selectedGame: GameOption | null;
+    loading: boolean;
     onSelect: (appId: string) => void;
 };
 
-function HeroGameShowcase({selectedGame, onSelect}: HeroGameShowcaseProps) {
-    const sampleGames = env.mockMode ? demoGames : mockGames.slice(0, 4);
+function HeroGameShowcase({selectedGame, onSelect, loading}: HeroGameShowcaseProps) {
+    const sampleGames = env.mockMode ? mockGames : mockGames.slice(0, 4);
 
     return (
         <section className="workspace-panel game-library" aria-labelledby="game-library-title">
@@ -25,17 +26,24 @@ function HeroGameShowcase({selectedGame, onSelect}: HeroGameShowcaseProps) {
                         <button
                             type="button"
                             className="game-library-option"
+                            disabled={loading}
                             aria-pressed={selectedGame?.appId === game.appId}
                             onClick={() => onSelect(game.appId)}
                         >
-                            <span className="game-library-thumbnail">
-                                <PlaySquareOutlined aria-hidden="true" />
-                                <img
-                                    src={env.mockMode ? buildSteamHeaderImage(game.appId) : buildSteamCapsuleImage(game.appId)}
-                                    alt=""
-                                    onError={(event) => {event.currentTarget.hidden = true;}}
-                                />
-                            </span>
+                            {env.mockMode ? (
+                                <span aria-hidden="true" className={`game-monogram game-${game.appId}`}>
+                                    {game.label.split(' ').map(word => word[0]).join('')}
+                                </span>
+                            ) : (
+                                <span className="game-library-thumbnail">
+                                    <PlaySquareOutlined aria-hidden="true" />
+                                    <img
+                                        src={buildSteamCapsuleImage(game.appId)}
+                                        alt=""
+                                        onError={(event) => {event.currentTarget.hidden = true;}}
+                                    />
+                                </span>
+                            )}
                             <span className="game-library-option-copy">
                                 <strong>{game.label}</strong>
                                 <small>{game.genre} · {game.releaseYear}</small>

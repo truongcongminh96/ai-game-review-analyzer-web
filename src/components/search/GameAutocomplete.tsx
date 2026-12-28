@@ -1,5 +1,6 @@
 import {AutoComplete, Input} from 'antd';
 import {SearchOutlined} from '@ant-design/icons';
+import {env} from '../../config/env';
 import type {GameOption} from '../../types/game';
 
 type GameAutocompleteProps = {
@@ -27,7 +28,7 @@ function GameAutocomplete({value, options, onChange, onSelect}: GameAutocomplete
             value={value}
             onSelect={onSelect}
             onChange={onChange}
-            notFoundContent="Try a different title or enter a numeric Steam App ID."
+            notFoundContent={env.mockMode ? 'Choose a title or ID from Sample games.' : 'Enter a numeric Steam App ID.'}
             showSearch={{filterOption: false}}
         >
             <Input size="large" prefix={<SearchOutlined aria-hidden="true" />} placeholder="Search a game or enter an App ID" />

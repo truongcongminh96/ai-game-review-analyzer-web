@@ -1,3 +1,4 @@
+import {env} from '../config/env';
 import {useState} from 'react';
 import {analyzeReviews} from '../services/api.ts';
 import type {
@@ -21,7 +22,12 @@ export const useAnalyzeReviews = () => {
         mode: AnalysisMode = 'standard'
     ) => {
         if (!game) {
-            setError(VALIDATION_MESSAGES.missingGame);
+            setError(env.mockMode ? 'Select one of the six sample games.' : VALIDATION_MESSAGES.missingGame);
+            return null;
+        }
+
+        if (env.mockMode && (!Number.isInteger(limit) || limit < 5 || limit > 100)) {
+            setError('Choose a whole number from 5 to 100 reviews.');
             return null;
         }
 

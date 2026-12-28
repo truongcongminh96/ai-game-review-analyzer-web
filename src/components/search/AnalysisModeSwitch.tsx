@@ -7,7 +7,7 @@ type AnalysisModeSwitchProps = {
 
 const options = [
     {mode: 'standard', name: 'Standard', description: 'Sentiment, themes, and a summary'},
-    {mode: 'advanced', name: 'Advanced', description: 'Adds review evidence and run history'},
+    {mode: 'advanced', name: 'Advanced', description: 'Adds evidence and sample comparison'},
 ] as const;
 
 function AnalysisModeSwitch({value, onChange}: AnalysisModeSwitchProps) {

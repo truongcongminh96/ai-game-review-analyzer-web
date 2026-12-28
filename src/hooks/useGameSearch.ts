@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {env} from '../config/env';
-import {demoGames, mockGames} from '../data/mock/mockGames';
+import {mockGames} from '../data/mock/mockGames';
 import type {GameOption} from '../types/game';
 import {DEFAULT_GAME_QUERY, MAX_GAME_SUGGESTIONS} from '../utils/constants';
 
@@ -22,7 +22,7 @@ const resolveGame = (query: string): GameOption | null => {
         return exactMatch;
     }
 
-    if (/^\d+$/.test(trimmedQuery)) {
+    if (!env.mockMode && /^\d+$/.test(trimmedQuery)) {
         return {
             appId: trimmedQuery,
             value: trimmedQuery,
@@ -39,7 +39,7 @@ export const useGameSearch = (initialQuery = DEFAULT_GAME_QUERY) => {
 
     const normalizedQuery = query.trim().toLowerCase();
 
-    const suggestions = (env.mockMode ? demoGames : mockGames)
+    const suggestions = mockGames
         .filter((game) => {
             if (!normalizedQuery) {
                 return true;

@@ -5,7 +5,7 @@ A React + TypeScript frontend for exploring Steam game review insights with AI.
 The app lets users:
 - search a Steam title from a curated mock list
 - submit a Steam `appId` and review limit for analysis
-- switch between `Mock Mode` and `Live API`
+- filter simulated reviews by topic, sentiment and review text
 - view structured insight results such as sentiment, summary, praised features, and common issues
 - open a dedicated `Source Review` page to walk through the Go backend architecture and source files
 
@@ -56,15 +56,9 @@ A backend walkthrough page for portfolio/demo use:
 npm install
 ```
 
-### 2. Create `.env`
+### 2. Run the local demo
 
-```env
-VITE_API_BASE_URL=http://localhost:8080
-VITE_DEFAULT_REVIEW_LANGUAGE=english
-VITE_MOCK_MODE=false
-```
-
-### 3. Run the app
+The default development server and production build use six games and 600 simulated reviews. All analysis, filters, thumbnails and evidence work locally.
 
 ```bash
 npm run dev
@@ -87,7 +81,7 @@ npm run preview
 | --- | --- | --- |
 | `VITE_API_BASE_URL` | `http://localhost:8080` | Backend base URL used for live analysis requests |
 | `VITE_DEFAULT_REVIEW_LANGUAGE` | `english` | Default review language sent to the backend |
-| `VITE_MOCK_MODE` | `false` | When `true`, the app uses local mock analysis data instead of calling the backend |
+| `VITE_MOCK_MODE` | `true` | When `true`, the app uses local mock analysis data instead of calling the backend |
 
 ## Backend Contract
 
@@ -144,18 +138,12 @@ Normalization is handled in `src/utils/resultMapper.ts`.
 
 ## Mock Mode
 
-When `VITE_MOCK_MODE=true`:
+Choose a sample game or type its name or Steam App ID. Select 5 to 100 reviews and run Standard or Advanced analysis.
 
-- the app does not call the live backend
-- analysis results come from local mock data
-- each mock game can return its own tailored review insight profile
-- the UI displays `Mock Mode` badges in the header and result view
-
-This is useful for:
-- UI development
-- demos
-- portfolio recording
-- backend downtime
+- Each game has a fixed set of 100 simulated reviews. Using the same limit selects the same rows every time.
+- The dashboard calculates sentiment, topics, praise and complaints from the selected sample. A review can mention two topics and contain both praise and criticism.
+- Select a finding to see matching reviews. Filter by sentiment, search the text or reset the filters.
+- Advanced mode shows evidence quotes and compares the selected sample with the oldest 50 simulated reviews for that game. Changes are expressed in percentage points. Samples larger than 50 overlap the reference set.
 
 ## Project Structure
 
@@ -195,7 +183,7 @@ src/
 ## Current Notes
 
 - Search suggestions currently come from local mock game data
-- Live mode still uses the real backend for review analysis
+- The live backend integration requires the explicit live mode described below.
 - The `Source Review` page is intentionally curated for explanation/demo quality, not as a full repository browser
 
 ## Recommended Backend Setup
@@ -204,7 +192,5 @@ If you want to run the frontend against the real backend:
 
 1. Start your Go backend on `http://localhost:8080`
 2. Make sure `POST /steam/analyze` is available
-3. Set `VITE_MOCK_MODE=false`
-4. Run `npm run dev`
-
-If the backend is not running, switch to `VITE_MOCK_MODE=true`.
+3. Set `VITE_MOCK_MODE=false` in a local environment file.
+4. Start the explicit integration mode with `npm run dev -- --mode live`.

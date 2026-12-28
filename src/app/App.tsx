@@ -49,6 +49,7 @@ function App() {
     const isHome = currentPage === 'home';
 
     const handleAnalyze = async () => {
+        if (loading) return;
         const analyzedResult = await runAnalysis(selectedGame, limit, analysisMode);
         if (analyzedResult && selectedGame) {
             scrollToReport.current = true;
@@ -97,9 +98,9 @@ function App() {
                                     onAnalysisModeChange={setAnalysisMode}
                                     onAnalyze={handleAnalyze}
                                 />
-                                <HeroGameShowcase selectedGame={selectedGame} onSelect={handleSelect} />
+                                <HeroGameShowcase selectedGame={selectedGame} onSelect={handleSelect} loading={loading} />
                             </div>
-                            <div className="workspace-output">
+                            <div className="workspace-output" aria-busy={loading}>
                                 {error ? <ErrorBlock message={error} /> : null}
                                 {loading ? (
                                     <LoadingBlock

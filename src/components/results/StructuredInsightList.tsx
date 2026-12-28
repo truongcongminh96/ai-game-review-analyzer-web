@@ -24,7 +24,7 @@ function StructuredInsightList({title, items, variant, onSelectInsight}: Structu
         <SectionCard title={title} icon={<Icon />} iconTone={tone}>
             {items.length ? (
                 <ul className="advanced-insights">
-                    {items.slice(0, 4).map((item) => {
+                    {items.slice(0, 5).map((item) => {
                         const canInspect = Boolean(onSelectInsight) && item.evidence_count > 0;
                         const details = (
                             <>

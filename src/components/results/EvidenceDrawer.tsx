@@ -186,7 +186,7 @@ function EvidenceDrawer({
             title={
                 <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
                     <span className="ui-kicker" style={{color: 'var(--workspace-muted)'}}>
-                        Full Evidence Drill-down
+                        Review evidence
                     </span>
                     <span className="ui-title-tight" style={{fontSize: 26, color: 'var(--workspace-ink)'}}>
                         {insight?.label ?? 'Evidence'}
@@ -222,7 +222,7 @@ function EvidenceDrawer({
                                 fontWeight: 700,
                             }}
                         >
-                            {evidenceCount} evidence
+                            {evidenceCount} {evidenceCount === 1 ? 'review' : 'reviews'}
                         </Tag>
                     </Space>
                 ) : null
@@ -258,8 +258,7 @@ function EvidenceDrawer({
                         Evidence-backed trace
                     </Text>
                     <Paragraph style={{margin: 0, color: 'var(--workspace-muted)'}}>
-                        Review snapshots stored for this run are shown below so you can verify the
-                        signal against real player text instead of only trusting the summary.
+                        Read the full reviews behind this finding. Demo reports use simulated player feedback.
                     </Paragraph>
                 </div>
 

@@ -34,6 +34,6 @@ export const env = {
         import.meta.env.VITE_DEFAULT_ANALYSIS_MODE,
         defaultAnalysisMode
     ),
-    mockMode: normalizeBoolean(import.meta.env.VITE_MOCK_MODE, false),
+    mockMode: import.meta.env.MODE !== 'live' || normalizeBoolean(import.meta.env.VITE_MOCK_MODE, true),
     defaultReviewLanguage: import.meta.env.VITE_DEFAULT_REVIEW_LANGUAGE?.trim() || 'english',
 };

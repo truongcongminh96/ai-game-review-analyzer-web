@@ -344,7 +344,11 @@ export const analyzeReviews = async (
     const mode = resolveMode(options?.mode);
 
     if (env.mockMode) {
-        const response = getMockAnalyzeApiResponse(appId, mode);
+        const response = getMockAnalyzeApiResponse(appId, mode, limit);
+        emitProgress(options, {message: 'Reading ' + limit + ' sample reviews', progressPercent: 25});
+        await sleep(500);
+        emitProgress(options, {message: 'Counting sentiments and grouping topics', progressPercent: 70});
+        await sleep(650);
         emitProgress(options, {
             message: buildProgressMessage(undefined, 100, undefined, mode),
             progressPercent: 100,

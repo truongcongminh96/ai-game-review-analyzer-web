@@ -1,3 +1,4 @@
+import type {ReactNode} from 'react';
 import {useEffect, useMemo, useState} from 'react';
 import {Col, Row, Space} from 'antd';
 import {getAnalysisRunEvidence} from '../../services/api';
@@ -12,6 +13,7 @@ import EvidenceDrawer from './EvidenceDrawer';
 import StructuredInsightList from './StructuredInsightList';
 
 type AdvancedResultViewProps = {
+    children?: ReactNode;
     result: AdvancedAnalyzeResult;
 };
 
@@ -71,7 +73,7 @@ const readEvidenceQuery = (search: string) => {
     };
 };
 
-function AdvancedResultView({result}: AdvancedResultViewProps) {
+function AdvancedResultView({result, children}: AdvancedResultViewProps) {
     const [locationSearch, setLocationSearch] = useState(getCurrentSearch);
     const [evidenceError, setEvidenceError] = useState<string | null>(null);
     const [evidenceReloadKey, setEvidenceReloadKey] = useState(0);
@@ -196,38 +198,40 @@ function AdvancedResultView({result}: AdvancedResultViewProps) {
 
     return (
         <Space direction="vertical" size={16} style={{width: '100%'}}>
-            <div
-                className="advanced-report-note"
-            >
-                Select a finding with stored evidence to read the reviews behind it.
-            </div>
+            {children ?? (
+                <>
+                    <div className="advanced-report-note">
+                        Select a finding with stored evidence to read the reviews behind it.
+                    </div>
 
-            <Row gutter={[16, 16]}>
-                <Col xs={24} xl={8}>
-                    <StructuredInsightList
-                        title="Priority Praises"
-                        items={result.praises}
-                        variant="praise"
-                        onSelectInsight={runId ? handleSelectInsight : undefined}
-                    />
-                </Col>
-                <Col xs={24} xl={8}>
-                    <StructuredInsightList
-                        title="Critical Issues"
-                        items={result.issues}
-                        variant="issue"
-                        onSelectInsight={runId ? handleSelectInsight : undefined}
-                    />
-                </Col>
-                <Col xs={24} xl={8}>
-                    <StructuredInsightList
-                        title="Tracked Topics"
-                        items={result.topics}
-                        variant="topic"
-                        onSelectInsight={runId ? handleSelectInsight : undefined}
-                    />
-                </Col>
-            </Row>
+                    <Row gutter={[16, 16]}>
+                        <Col xs={24} xl={8}>
+                            <StructuredInsightList
+                                title="Priority Praises"
+                                items={result.praises}
+                                variant="praise"
+                                onSelectInsight={runId ? handleSelectInsight : undefined}
+                            />
+                        </Col>
+                        <Col xs={24} xl={8}>
+                            <StructuredInsightList
+                                title="Critical Issues"
+                                items={result.issues}
+                                variant="issue"
+                                onSelectInsight={runId ? handleSelectInsight : undefined}
+                            />
+                        </Col>
+                        <Col xs={24} xl={8}>
+                            <StructuredInsightList
+                                title="Tracked Topics"
+                                items={result.topics}
+                                variant="topic"
+                                onSelectInsight={runId ? handleSelectInsight : undefined}
+                            />
+                        </Col>
+                    </Row>
+                </>
+            )}
 
             {result.report ? (
                 <Row gutter={[16, 16]}>
