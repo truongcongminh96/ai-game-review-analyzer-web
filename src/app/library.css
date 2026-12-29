@@ -239,28 +239,7 @@
     text-underline-offset: 4px;
 }
 
-@media (max-width: 1060px) {
-    .workspace-header { gap: 12px; }
-    .workspace-nav { gap: 4px; }
-    .workspace-nav button { padding-inline: 7px; font-size: 13px; }
-    .workspace-source { padding-left: 10px; }
-}
-
-@media (max-width: 900px) {
-    .workspace-header {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 16px 0 10px;
-    }
-
-    .workspace-nav { width: 100%; order: 1; justify-content: space-between; }
-    .workspace-source { border: 0; }
-}
-
 @media (max-width: 680px) {
-    .workspace-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .workspace-nav button { padding: 10px 2px; font-size: clamp(11px, 3.55vw, 14px); }
-    .workspace-nav:has(button:nth-child(5)) button:last-child { grid-column: span 2; }
     .lab-page { gap: 19px; padding-top: 26px; }
     .lab-page select { max-width: 100%; }
     .lab-actions button { padding: 9px; font-size: 13px; }

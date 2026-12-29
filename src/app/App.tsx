@@ -1,5 +1,5 @@
 import {ConfigProvider} from 'antd';
-import {lazy, Suspense, useRef, useState} from 'react';
+import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import EmptyBlock from '../components/common/EmptyBlock';
 import ErrorBlock from '../components/common/ErrorBlock';
 import LoadingBlock from '../components/common/LoadingBlock';
@@ -22,6 +22,14 @@ const LearningJourneyPage = lazy(() => import('../pages/LearningJourneyPage.tsx'
 
 const HistoryPage = lazy(() => import('../pages/HistoryPage'));
 const ComparePage = lazy(() => import('../pages/ComparePage'));
+const GameOpsPage = lazy(() => import('../pages/GameOpsPage'));
+const EventPage = lazy(() => import('../pages/EventPage'));
+
+function pageFromHash(): AppPage {
+    if (window.location.hash === '#event') return 'event';
+    if (window.location.hash === '#game-ops') return 'game-ops';
+    return 'home';
+}
 
 function comparisonFor(sample?: Sample): Pair {
     const first = sample ?? {game: mockGames[0], reviewLimit: 100, mode: 'standard'};
@@ -43,7 +51,15 @@ const workspaceTheme = {
 };
 
 function App() {
-    const [currentPage, setCurrentPage] = useState<AppPage>('home');
+    const [currentPage, setCurrentPage] = useState<AppPage>(pageFromHash);
+    useEffect(() => {
+        function syncPage() {
+            setCurrentPage(pageFromHash());
+            window.scrollTo({top: 0, behavior: 'instant'});
+        }
+        window.addEventListener('hashchange', syncPage);
+        return () => window.removeEventListener('hashchange', syncPage);
+    }, []);
     const [limit, setLimit] = useState(DEFAULT_REVIEW_LIMIT);
     const [analysisMode, setAnalysisMode] = useState<AnalysisMode>(env.defaultAnalysisMode);
     const [analysisContext, setAnalysisContext] = useState<Sample | null>(null);
@@ -68,6 +84,11 @@ function App() {
 
     const handleNavigate = (page: AppPage) => {
         if (page !== currentPage) {
+            if (page === 'game-ops' || page === 'event' || currentPage === 'game-ops' || currentPage === 'event') {
+                const url = new URL(window.location.href);
+                url.hash = page === 'game-ops' || page === 'event' ? page : '';
+                window.history.pushState(null, '', url);
+            }
             setCurrentPage(page);
             window.scrollTo({top: 0, behavior: 'instant'});
         }
@@ -99,6 +120,14 @@ function App() {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         report.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
     };
+
+    if (currentPage === 'event') {
+        return (
+            <Suspense fallback={null}>
+                <EventPage />
+            </Suspense>
+        );
+    }
 
     return (
         <ConfigProvider theme={workspaceTheme}>
@@ -158,7 +187,9 @@ function App() {
                         </>
                     ) : (
                         <Suspense fallback={<LoadingBlock />}>
-                            {currentPage === 'history' ? (
+                            {currentPage === 'game-ops' ? (
+                                <GameOpsPage />
+                            ) : currentPage === 'history' ? (
                                 <HistoryPage
                                     runs={history.runs}
                                     temporary={history.temporary}

@@ -1,0 +1,555 @@
+.festival {
+    --jade: #134e3a;
+    --gold: #bf8533;
+    --script: Lobster, Georgia, serif;
+    --cut: polygon(0 50%, 5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%);
+    background: #143e33;
+    color: #50341e;
+    font: 16px/1.45 "Segoe UI", Arial, sans-serif;
+    text-align: center;
+}
+
+.festival-scene {
+    min-height: 100svh;
+    padding: clamp(40px, 7vh, 6vw) 0 28px;
+    position: relative;
+    background: url("../assets/event/valley.png") 78% 33% / cover no-repeat;
+}
+
+.festival :is(h1, h2, p) {
+    margin: 0;
+}
+
+.festival :is(button, a, select) {
+    cursor: pointer;
+    color: inherit;
+    border: none;
+    background: none;
+    padding: 0;
+    text-decoration: none;
+    font: inherit;
+    transition: filter .2s, transform .2s;
+}
+
+.festival :is(button:enabled, a):hover {
+    filter: brightness(1.1) saturate(1.15);
+    transform: translateY(-2px);
+}
+
+.festival :focus-visible {
+    outline: 3px solid #008393;
+    outline-offset: 2px;
+}
+
+.festival .festival-top {
+    position: absolute;
+    inset: 22px 3% auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.festival .festival-logo {
+    position: relative;
+    font: clamp(26px, 2.9vw, 52px)/.87 var(--script);
+    color: #fffbd7;
+    text-shadow: 0 2px 2px #174535, 0 0 5px #16442f, 0 2px 12px #092a18;
+    transform: rotate(-6deg);
+}
+
+.festival-logo span {
+    display: block;
+    margin-left: 30%;
+}
+
+.festival-top nav {
+    display: flex;
+    gap: 8px;
+}
+
+.festival-top nav a, .festival footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(#24634f, #123d32);
+    color: #fff5cf;
+    border: 1px solid #e4c076;
+    border-radius: 22px;
+    padding: 8px 17px;
+    box-shadow: 0 2px 8px #103e3040, inset 0 0 0 2px #164c3c;
+    font-size: clamp(14px, 1.1vw, 18px);
+    font-weight: 600;
+}
+
+.festival-title {
+    position: relative;
+    margin-left: 19%;
+    width: 54%;
+    color: var(--jade);
+    text-shadow: 0 0 10px #fffce7, 0 1px 2px #fff;
+    pointer-events: none;
+}
+
+.festival-flourish {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6em;
+}
+
+.festival-flourish::before, .festival-flourish::after {
+    content: "";
+    width: 3em;
+    height: .48em;
+    background: currentColor;
+    clip-path: polygon(0 50%, 70% 38%, 78% 0, 86% 50%, 78% 100%, 70% 62%);
+}
+
+.festival-flourish::after {
+    transform: scaleX(-1);
+}
+
+.festival-title > div {
+    font: bold clamp(14px, 1.25vw, 24px)/1.2 "Noto Serif", serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.festival-title h1 {
+    margin: .04em auto .12em;
+    font: clamp(48px, 6.25vw, 125px)/1.22 var(--script);
+    color: #064c39;
+    text-shadow: 0 2px 0 #fff4c2, 0 4px 0 #cead675c, 0 0 20px #fffce7;
+    overflow-wrap: anywhere;
+}
+
+.festival-title h1.festival-long {
+    font-size: clamp(32px, 4vw, 72px);
+}
+
+.festival-title p {
+    display: inline-block;
+    background: linear-gradient(105deg, #44865e, #0e5144 22%, #0d5043 78%, #44865e);
+    color: #fff7d3;
+    clip-path: var(--cut);
+    padding: 4px 2.9em;
+    border-block: 2px solid #e4c37e;
+    font: bold clamp(16px, 1.28vw, 26px)/1.35 "Noto Serif", serif;
+    text-shadow: 0 1px 2px #16483a;
+}
+
+.festival-stage {
+    position: relative;
+    width: 71%;
+    margin: clamp(22px, 4.5vh, 4vw) 0 0 3%;
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr);
+    gap: 2.3%;
+    font-size: clamp(14px, 1.18vw, 22px);
+}
+
+.festival-paper {
+    position: relative;
+    border: 2px solid #c49b4b;
+    border-radius: 16px 4px;
+    background:
+        radial-gradient(ellipse at 50% 45%, #fffdf1 10%, #fff9ddc9 67%, #f5db8c87),
+        linear-gradient(125deg, #f5e6b7ef, #fffbe9ee);
+    box-shadow: 0 8px 22px #29301148, inset 0 0 0 3px #fff5cd, inset 0 0 0 4px #cf9e4e99, inset 0 0 26px #f4cb688c;
+}
+
+.festival-paper::before, .festival-paper::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    inset: 8px auto auto 8px;
+    border: solid #bf8b3c;
+    border-width: 2px 0 0 2px;
+    border-radius: 8px 0;
+    background: radial-gradient(circle at 6px 6px, #d1a253 2px, transparent 3px);
+    pointer-events: none;
+}
+
+.festival-paper::after {
+    inset: auto 8px 8px auto;
+    transform: rotate(180deg);
+}
+
+.festival-character {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 1em .9em;
+    gap: .7em;
+}
+
+.festival-portrait {
+    width: 51%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: url("../assets/event/valley.png") 89% 21% / 620% auto;
+    box-shadow: 0 0 0 3px #fbefc0, 0 0 0 5px #b38741, 0 0 0 9px #cb98372e, 0 7px 19px #95632366;
+}
+
+.festival-character h2, .festival-content h2, .festival-dialog h2 {
+    font: 400 1.88em/1.3 var(--script);
+    color: var(--jade);
+}
+
+.festival-character p {
+    margin: .15em 0 1em;
+    font-size: .88em;
+}
+
+.festival-character select {
+    color: #513b20;
+    font-weight: 600;
+    border: 1px solid #cba25d;
+    border-radius: 4px;
+    background: #fffcdf9c;
+    max-width: 100%;
+    padding: .42em .8em;
+}
+
+.festival-actions {
+    display: grid;
+    gap: .7em;
+    width: 100%;
+    justify-items: center;
+}
+
+.festival .festival-cta, .festival-tabs button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45em;
+    min-height: 2.7em;
+    color: #fff7d6;
+    text-shadow: 0 1px 2px #702800;
+    font: bold 1.1em/1.25 "Noto Serif", serif;
+    background: linear-gradient(#ffde86, #ff9844 12%, #ed6a1d 55%, #cc4919 94%, #ffb850);
+    border: 2px solid #ffedac;
+    border-radius: 5px 14px;
+    box-shadow: 0 0 0 1px #ba7628, 0 4px 8px #a9652347, inset 0 0 0 2px #ffe68970;
+    padding: .45em .85em;
+}
+
+.festival .festival-cta {
+    width: min(100%, 13em);
+}
+
+.festival-cta::before, .festival-cta::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    background: #fff1aa;
+    width: .28em;
+    height: .28em;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.festival-cta::after {
+    inset: 50% 6px auto auto;
+}
+
+.festival .festival-link {
+    color: var(--jade);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+}
+
+.festival-board {
+    display: flex;
+    flex-direction: column;
+    gap: .7em;
+}
+
+.festival-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6%;
+}
+
+.festival-tabs button, .festival .festival-cta:disabled {
+    background: linear-gradient(165deg, #56894e, #136044 30%, #124f3e 60%, #2d714c);
+    border-color: #ebd594;
+    text-shadow: 0 1px 2px #0e3f37;
+    box-shadow: 0 0 0 1px #6b7434, 0 4px 9px #213b3060, inset 0 0 0 2px #b9db7438;
+}
+
+.festival .festival-cta:disabled {
+    cursor: default;
+}
+
+.festival-tabs button[aria-pressed="true"] {
+    background: linear-gradient(173deg, #fff5ba, #fce18c 38%, #eeb953 77%, #f7d079);
+    color: #592e0a;
+    text-shadow: 0 1px 2px #fff7c1;
+    border-color: #fff4bd;
+}
+
+.festival-tabs .anticon {
+    font-size: 1.16em;
+}
+
+.festival-content {
+    flex: 1;
+    padding: 1em 1.3em 1.25em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background:
+        radial-gradient(ellipse at center, #fffbd0, #fff7dcd4 62%, #fff5c889),
+        url("../assets/event/valley.png") 0 68% / 170% auto;
+}
+
+.festival-content h2 {
+    font-size: 1.65em;
+    margin-bottom: .35em;
+}
+
+.festival-loot {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 26% 48% 26%;
+    align-items: center;
+}
+
+.festival-loot > div {
+    display: grid;
+    justify-items: center;
+    gap: .65em;
+}
+
+.festival-item {
+    display: block;
+    background: url("../assets/event/rewards.png") no-repeat;
+    background-size: 300% 300%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 4px 3px #64370844);
+}
+
+.festival .festival-gift {
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+.festival-gift .festival-item {
+    width: 4.1em;
+    margin-bottom: .14em;
+}
+
+.festival-gift span:last-child {
+    width: 100%;
+    padding: .12em 0;
+    color: #563512;
+    font: 600 .86em/1.35 "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(90deg, transparent, #f6d98e 25%, #f6d98e 75%, transparent);
+}
+
+.festival .festival-chest {
+    width: 71%;
+    position: relative;
+    isolation: isolate;
+    margin: .85em 0 .6em;
+}
+
+.festival-chest::before {
+    content: "";
+    position: absolute;
+    inset: -23%;
+    z-index: -1;
+    background: repeating-conic-gradient(#ffcd48a1 0deg, #fffa8b61 9deg, transparent 16deg);
+    mask-image: radial-gradient(#000 15%, transparent 68%);
+    animation: festival-shine 32s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes festival-shine {
+    to { transform: rotate(360deg); }
+}
+
+.festival-chest .festival-item {
+    filter: drop-shadow(0 10px 6px #8c481a80) drop-shadow(0 0 8px #ffe987);
+}
+
+.festival-center p {
+    color: #65441a;
+    font-size: .88em;
+}
+
+.festival footer {
+    width: fit-content;
+    margin: 1.5em 0 0 3%;
+    font-size: 13px;
+    background: #0a352ddb;
+    font-weight: 400;
+}
+
+.festival footer button {
+    text-decoration: underline;
+}
+
+.festival-content table {
+    width: 94%;
+    margin: .5em auto;
+    border-collapse: collapse;
+    font-weight: 600;
+}
+
+.festival-content caption {
+    caption-side: bottom;
+    padding-top: 1em;
+    font-size: .85em;
+    text-align: center;
+    color: #69451c;
+}
+
+.festival-content th {
+    background: #1d5a45;
+    color: #ffefb5;
+}
+
+.festival-content :is(th, td) {
+    padding: .5em;
+    border-bottom: 1px solid #d4ad67;
+}
+
+.festival-content tbody tr:first-child {
+    color: #99450c;
+    background: #ffdf8a80;
+}
+
+.festival-rules {
+    display: grid;
+    gap: .7em;
+    text-align: left;
+    padding: .5em;
+    overflow-wrap: anywhere;
+}
+
+.festival-rules b {
+    display: block;
+    color: var(--jade);
+}
+
+.festival-dialog {
+    position: fixed;
+    margin: auto;
+    width: min(420px, 92vw);
+    padding: 38px 24px 28px;
+    color: #50341e;
+    overflow-wrap: anywhere;
+}
+
+.festival-dialog::backdrop {
+    background: #041f1bb3;
+    backdrop-filter: blur(4px);
+}
+
+.festival .festival-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+}
+
+.festival-dialog .festival-item {
+    width: 118px;
+    margin: 20px auto;
+}
+
+.festival-dialog p { margin: .8em auto; }
+.festival-dialog .festival-cta { margin: 20px auto 0; }
+
+@media (min-width: 1025px) and (min-aspect-ratio: 5/3) {
+    .festival-scene { padding-block: 4vh 12px; }
+    .festival-stage { margin-top: 3vh; }
+    .festival-title h1 { font-size: 5.65vw; }
+    .festival .festival-chest { width: 65%; margin-block: .5em; }
+    .festival footer { margin-top: 1em; }
+}
+
+@media (min-width: 1025px) and (max-aspect-ratio: 3/2) {
+    .festival-scene { background-position: 84% 22%; }
+}
+
+@media (max-width: 1024px) {
+    .festival-scene {
+        background: linear-gradient(transparent 0 45vw, #163e33 80vw),
+            url("../assets/event/valley.png") 76% top / auto 80vw no-repeat;
+        padding-top: 11vw;
+    }
+
+    .festival-title { width: 72%; margin-left: 0; }
+    .festival-title h1 { font-size: 8vw; }
+    .festival-stage { width: 94%; margin: 9vw auto 0; font-size: clamp(14px, 1.8vw, 18px); }
+    .festival footer { margin-inline: auto; }
+    .festival-top nav a { padding: 6px 12px; }
+    .festival-portrait { width: 60%; }
+}
+
+@media (max-width: 700px) {
+    .festival-scene {
+        padding: 17vw 0 20px;
+        background: linear-gradient(transparent 0 56vw, #163e33 101vw),
+            url("../assets/event/valley.png") 76% top / auto 101vw no-repeat;
+    }
+
+    .festival .festival-top { top: 12px; }
+    .festival .festival-logo { font-size: clamp(20px, 5vw, 28px); }
+    .festival-top nav { gap: 4px; }
+    .festival-top nav a { font-size: 12px; padding: 5px 9px; gap: 4px; }
+    .festival-title { width: 68%; margin: 0 0 0 1%; }
+    .festival-title > div { font-size: max(10px, 2.6vw); letter-spacing: .12em; }
+    .festival-title h1 { font-size: 9vw; margin: .2em auto .32em; }
+    .festival-title p { font-size: max(12px, 3.2vw); padding-inline: 1.4em; }
+    .festival-stage {
+        width: 94%;
+        margin-top: 10vw;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        font-size: clamp(13px, 3.6vw, 18px);
+    }
+
+    .festival-character {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 6px;
+        padding: 1em;
+        align-items: center;
+    }
+
+    .festival-portrait { display: none; }
+    .festival-player h2 { font-size: 1.45em; }
+    .festival-player p { display: none; }
+    .festival-player select { margin-top: 4px; padding: 4px; }
+    .festival-actions { gap: .4em; }
+    .festival-tabs button { font-size: 1em; padding-inline: 2px; gap: .3em; }
+    .festival .festival-cta { font-size: 1em; padding-inline: .7em; }
+    .festival-content { padding: 1em .35em; }
+    .festival-content h2 { margin-bottom: .6em; }
+    .festival-gift .festival-item { width: 3.7em; }
+    .festival-gift span:last-child { font-size: .84em; }
+    .festival .festival-chest { width: 80%; }
+    .festival-center p { max-width: 12em; }
+    .festival-rules { padding: .65em 1em; font-size: 1.05em; }
+}
+
+@media (max-width: 360px) {
+    .festival-tabs .anticon { display: none; }
+    .festival .festival-cta { font-size: .91em; }
+    .festival-title p { padding-inline: 1em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .festival-chest::before { animation: none; }
+    .festival :is(button, a, select) { transition: none; }
+}

@@ -4,6 +4,8 @@ const pages = [
     {id: 'home', label: 'Analyzer'},
     {id: 'history', label: 'History'},
     {id: 'compare', label: 'Compare'},
+    {id: 'game-ops', label: 'Game Ops'},
+    {id: 'event', label: 'Event Demo'},
     {id: 'source-review', label: 'Source review'},
     {id: 'learning-journey', label: 'Learning journey'},
 ] as const;
@@ -38,7 +40,7 @@ function AppHeader({currentPage, onNavigate}: AppHeaderProps) {
             </nav>
 
             <span className="workspace-source">
-                {env.mockMode ? 'Demo data' : 'Live API'}
+                {env.mockMode || currentPage === 'game-ops' ? 'Demo data' : 'Live API'}
             </span>
         </header>
     );

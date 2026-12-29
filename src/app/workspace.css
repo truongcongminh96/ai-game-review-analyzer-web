@@ -20,7 +20,7 @@
 
 .workspace-header {
     min-height: 80px;
-    gap: 28px;
+    gap: 20px;
     border-bottom: 2px solid;
 }
 
@@ -33,6 +33,7 @@
 }
 
 .workspace-brand {
+    white-space: nowrap;
     gap: 12px;
     margin-right: auto;
     padding: 0;
@@ -40,11 +41,12 @@
 }
 
 .workspace-nav {
-    gap: 18px;
+    gap: 5px;
+    white-space: nowrap;
 }
 
 .workspace-nav button {
-    padding: 7px 10px;
+    padding: 7px 8px;
     font-size: 14px;
 }
 
@@ -620,22 +622,26 @@ button.advanced-insight:hover {
     font-weight: 650;
 }
 
+@media (max-width: 1160px) {
+    .workspace-header { gap: 12px; }
+    .workspace-nav { gap: 4px; }
+    .workspace-nav button { padding-inline: 7px; font-size: 13px; }
+    .workspace-source { padding-left: 10px; }
+}
+
 @media (max-width: 1000px) {
     .workspace-grid {
         gap: 20px;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
 
-    .workspace-header { gap: 14px; }
-    .workspace-nav { gap: 4px; }
-    .workspace-source { padding-left: 14px; }
     .analysis-mode { padding: 10px 8px; }
     .game-library-list { padding-inline: 10px; }
     .game-library-option { gap: 10px; }
     .game-library-option-copy strong { font-size: 20px; }
 }
 
-@media (max-width: 850px) {
+@media (max-width: 1070px) {
     .workspace-header {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -648,7 +654,10 @@ button.advanced-insight:hover {
         justify-content: space-between;
     }
 
-    .workspace-source { border: 0; }
+    .workspace-source { border: 0; padding-left: 0; }
+}
+
+@media (max-width: 850px) {
     .workspace-heading { padding: 28px 0; }
     .workspace-heading p { font-size: 14px; }
     .workspace-grid,
@@ -657,11 +666,27 @@ button.advanced-insight:hover {
     .game-library-list .game-library-thumbnail { max-width: 185px; }
 }
 
+@media (max-width: 740px) {
+    .workspace-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .workspace-nav:has(button:nth-child(7)) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .workspace-nav:has(button:nth-child(7)) button { grid-column: span 3; }
+    .workspace-nav:has(button:nth-child(7)) button:nth-child(-n+3) { grid-column: span 2; }
+    .workspace-nav button:last-child:nth-child(5) { grid-column: 1 / -1; }
+    .workspace-nav button { font-size: clamp(11px, 3.25vw, 14px); padding: 10px 2px; }
+}
+
 @media (max-width: 600px) {
     .review-workspace { width: calc(100% - 36px); }
     .workspace-brand { gap: 7px; font-size: 24px; }
     .workspace-brand img { width: 29px; height: auto; }
-    .workspace-nav button { font-size: clamp(10px, 3.05vw, 14px); padding: 8px 5px; }
     .workspace-source { font-size: 11px; }
     .workspace-heading { grid-template-columns: minmax(0, 1fr) 28%; gap: 0; }
     .workspace-heading > div { display: contents; }
