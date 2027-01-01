@@ -24,11 +24,12 @@ const HistoryPage = lazy(() => import('../pages/HistoryPage'));
 const ComparePage = lazy(() => import('../pages/ComparePage'));
 const GameOpsPage = lazy(() => import('../pages/GameOpsPage'));
 const EventPage = lazy(() => import('../pages/EventPage'));
+const NhiPage = lazy(() => import('../pages/NhiPage'));
+
+const linkedPages: AppPage[] = ['event', 'game-ops', 'nhi'];
 
 function pageFromHash(): AppPage {
-    if (window.location.hash === '#event') return 'event';
-    if (window.location.hash === '#game-ops') return 'game-ops';
-    return 'home';
+    return linkedPages.find(page => window.location.hash === '#' + page) ?? 'home';
 }
 
 function comparisonFor(sample?: Sample): Pair {
@@ -84,9 +85,9 @@ function App() {
 
     const handleNavigate = (page: AppPage) => {
         if (page !== currentPage) {
-            if (page === 'game-ops' || page === 'event' || currentPage === 'game-ops' || currentPage === 'event') {
+            if (linkedPages.includes(page) || linkedPages.includes(currentPage)) {
                 const url = new URL(window.location.href);
-                url.hash = page === 'game-ops' || page === 'event' ? page : '';
+                url.hash = linkedPages.includes(page) ? page : '';
                 window.history.pushState(null, '', url);
             }
             setCurrentPage(page);
@@ -121,10 +122,10 @@ function App() {
         report.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
     };
 
-    if (currentPage === 'event') {
+    if (currentPage === 'event' || currentPage === 'nhi') {
         return (
             <Suspense fallback={null}>
-                <EventPage />
+                {currentPage === 'nhi' ? <NhiPage /> : <EventPage />}
             </Suspense>
         );
     }

@@ -6,6 +6,7 @@ const pages = [
     {id: 'compare', label: 'Compare'},
     {id: 'game-ops', label: 'Game Ops'},
     {id: 'event', label: 'Event Demo'},
+    {id: 'nhi', label: 'Nhi Live'},
     {id: 'source-review', label: 'Source review'},
     {id: 'learning-journey', label: 'Learning journey'},
 ] as const;

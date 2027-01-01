@@ -622,11 +622,14 @@ button.advanced-insight:hover {
     font-weight: 650;
 }
 
-@media (max-width: 1160px) {
-    .workspace-header { gap: 12px; }
-    .workspace-nav { gap: 4px; }
-    .workspace-nav button { padding-inline: 7px; font-size: 13px; }
-    .workspace-source { padding-left: 10px; }
+@media (min-width: 1161px) {
+    .workspace-header:has(.workspace-nav button:nth-child(8)) {
+        gap: 12px;
+
+        .workspace-nav { gap: 4px; }
+        .workspace-nav button { padding-inline: 6px; font-size: 13px; }
+        .workspace-source { padding-left: 10px; }
+    }
 }
 
 @media (max-width: 1000px) {
@@ -641,19 +644,22 @@ button.advanced-insight:hover {
     .game-library-option-copy strong { font-size: 20px; }
 }
 
-@media (max-width: 1070px) {
+@media (max-width: 1160px) {
     .workspace-header {
+        gap: 12px;
         flex-wrap: wrap;
         justify-content: space-between;
         padding: 16px 0 10px;
     }
 
     .workspace-nav {
+        gap: 4px;
         order: 1;
         width: 100%;
         justify-content: space-between;
     }
 
+    .workspace-nav button { padding-inline: 7px; font-size: 13px; }
     .workspace-source { border: 0; padding-left: 0; }
 }
 
@@ -666,20 +672,13 @@ button.advanced-insight:hover {
     .game-library-list .game-library-thumbnail { max-width: 185px; }
 }
 
-@media (max-width: 740px) {
+@media (max-width: 820px) {
     .workspace-nav {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
     }
 
-    .workspace-nav:has(button:nth-child(7)) {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    .workspace-nav:has(button:nth-child(7)) button { grid-column: span 3; }
-    .workspace-nav:has(button:nth-child(7)) button:nth-child(-n+3) { grid-column: span 2; }
-    .workspace-nav button:last-child:nth-child(5) { grid-column: 1 / -1; }
     .workspace-nav button { font-size: clamp(11px, 3.25vw, 14px); padding: 10px 2px; }
 }
 
